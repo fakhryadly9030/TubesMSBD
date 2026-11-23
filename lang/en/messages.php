@@ -1,0 +1,377 @@
+<?php
+
+return [
+    // ------------------------------------------------------------------
+    // Navbar
+    // ------------------------------------------------------------------
+    'navbar_brand_sub' => 'Find',
+    'navbar_back_home' => 'Back to Home',
+    'navbar_home' => 'Home',
+    'navbar_map' => 'Interactive Map',
+    'navbar_directory' => 'Airport Directory',
+
+    // ------------------------------------------------------------------
+    // Footer
+    // ------------------------------------------------------------------
+    'footer_desc' => 'AeroFind — Southeast Asian airport search and information platform powered by Semantic Web.',
+    'footer_rights' => 'All rights reserved.',
+
+    // ------------------------------------------------------------------
+    // Welcome / Home Page
+    // ------------------------------------------------------------------
+    'welcome_page_title' => 'AeroFind — ASEAN Airport Search',
+    'welcome_hero_title' => 'Explore Airports Across Southeast Asia',
+    'welcome_hero_subtitle' => 'Find comprehensive airport information, IATA/ICAO codes, contacts, locations, operational status, and flight route navigation across the ASEAN region.',
+    'welcome_search_placeholder' => 'Search airport name, location, code, or status in ASEAN...',
+    'welcome_search_btn' => 'Search',
+
+    'welcome_cat_all' => 'All',
+    'welcome_cat_location' => 'ASEAN Locations',
+    'welcome_cat_contact' => 'Contacts & Web',
+    'welcome_cat_operational' => 'Operational Status',
+
+    'welcome_search_results_for' => 'Search Results for: ":query"',
+    'welcome_found_airports' => 'Found :count airports',
+    'welcome_clear_search' => 'Clear Search',
+    'welcome_view_details' => 'View Details',
+    'welcome_no_airports_found' => 'No airports found.',
+    'welcome_try_other_keywords' => 'Try searching with different keywords such as city name, IATA code, or country.',
+
+    'welcome_stat_total' => 'Total Airports',
+    'welcome_stat_total_sub' => 'Complete airport data across Southeast Asia',
+    'welcome_stat_countries' => 'Countries Covered',
+    'welcome_stat_countries_sub' => 'Southeast Asian region (ASEAN)',
+    'welcome_stat_commercial' => 'Commercial Flights',
+    'welcome_stat_commercial_sub' => 'With active scheduled services',
+    'welcome_stat_coverage' => 'Dataset Coverage',
+    'welcome_stat_coverage_sub' => 'Large, medium & small airports',
+
+    'welcome_what_can_you_do' => 'What You Can Do',
+    'welcome_what_can_you_do_sub' => 'All your ASEAN airport information needs in one place.',
+
+    'welcome_card_dir_title' => 'Airport Directory',
+    'welcome_card_dir_desc' => 'Explore the complete catalog by type, country, and elevation.',
+
+    'welcome_card_nearby_title' => 'Nearby Airports',
+    'welcome_card_nearby_desc' => 'Click any point on the map to find the 5 nearest airports.',
+
+    'welcome_card_nav_title' => 'Route Navigation',
+    'welcome_card_nav_desc' => 'Compare travel times by car, motorcycle, bicycle, and walking.',
+
+    'welcome_card_bot_title' => 'Ask AeroBot',
+    'welcome_card_bot_desc' => 'Find airport information through conversational AI.',
+
+    'welcome_feat_search_title' => 'Smart Search',
+    'welcome_feat_search_desc' => 'Find airports by name, ICAO/IATA code, city, or country with instant substring search.',
+    'welcome_feat_nav_title' => 'Navigation & Routes',
+    'welcome_feat_nav_desc' => 'Calculate travel routes and estimated travel times from your location to destination airports.',
+    'welcome_feat_rec_title' => 'Nearest Recommendations',
+    'welcome_feat_rec_desc' => 'Find the nearest airports based on your GPS location or selected city.',
+    'welcome_feat_bot_title' => 'AI Chatbot Assistant',
+    'welcome_feat_bot_desc' => 'Ask about airport info, profiles, contacts, and recommendations using natural language.',
+    'welcome_btn_open_nav' => 'Open Navigation',
+    'welcome_btn_chat_bot' => 'Chat with Bot',
+
+    'welcome_featured_title' => 'Featured Airports in Southeast Asia',
+    'welcome_featured_sub' => 'Busiest aviation hubs in Southeast Asia.',
+    'welcome_view_all' => 'View all',
+
+    'welcome_map_title' => 'Airport Distribution Map',
+    'welcome_map_sub' => 'Interactive visualization of airport locations across Southeast Asia.',
+    'welcome_btn_open_full_map' => 'Open Full Navigation Map',
+    'welcome_map_locations_title' => 'Airport Locations',
+    'welcome_map_loading' => 'Loading airport data...',
+    'welcome_map_footnote' => 'Map powered by OpenStreetMap and Leaflet. Click anywhere on the map to search nearby airports.',
+    'welcome_rec_title' => '5 Nearest Airport Recommendations',
+    'welcome_rec_click_hint' => 'Click on the map to find the 5 nearest airports.',
+    'welcome_rec_searching' => 'Searching 5 nearest airports...',
+    'welcome_rec_found' => 'Found :count airport recommendations based on your location.',
+    'welcome_rec_empty' => 'No airport recommendations found.',
+    'welcome_rec_badge' => 'Recommendation #',
+    'welcome_rec_distance' => ':dist km from your location',
+    'welcome_rec_dist_na' => 'Distance not available',
+    'welcome_rec_view_profile' => 'View Profile',
+    'welcome_rec_navigate' => 'Navigate to Airport',
+    'welcome_rec_err_load' => 'Failed to load airport recommendations.',
+    'welcome_rec_outside' => 'Your location is outside Southeast Asia.',
+    'welcome_rec_search_loc' => 'Your Search Location',
+    'welcome_map_leaflet_fail' => 'Failed to load Leaflet.',
+    'welcome_map_airports_found' => ':count airports found',
+
+    'welcome_bot_greeting_badge' => 'Hi, I\'m AeroBot!',
+
+    'welcome_js_your_location' => 'Your Location',
+    'welcome_js_showing_nearest' => 'Showing 5 nearest airports from your location',
+    'welcome_js_distance' => 'Distance: ~:dist km from your location',
+    'welcome_js_city' => 'City:',
+    'welcome_js_type' => 'Type:',
+    'welcome_js_nav_route' => 'Navigation Route',
+
+    // ------------------------------------------------------------------
+    // Airport Directory
+    // ------------------------------------------------------------------
+    'directory_page_title' => 'Airport Directory - AeroFind',
+    'directory_heading' => 'ASEAN Airport Directory',
+    'directory_subtitle' => 'Explore and filter airport data across Southeast Asia by type, country, or keyword search.',
+
+    'directory_type_all' => 'All Types',
+    'directory_type_large' => 'Large Airport',
+    'directory_type_medium' => 'Medium Airport',
+    'directory_type_small' => 'Small Airport',
+
+    'directory_type_all_desc' => 'Show all airports',
+    'directory_type_large_desc' => 'Major international commercial airports',
+    'directory_type_medium_desc' => 'Domestic & regional airports',
+    'directory_type_small_desc' => 'Airstrips & small local airports',
+
+    'directory_search_placeholder' => 'Search name, city, IATA, or ICAO...',
+    'directory_all_countries' => 'All Countries',
+    'directory_sort_name' => 'Sort: Name (A-Z)',
+    'directory_sort_elevation' => 'Sort: Highest Elevation',
+    'directory_btn_apply' => 'Apply',
+    'directory_btn_reset' => 'Reset',
+    'directory_elevation_unit' => 'm ASL',
+    'directory_view_details' => 'View Details',
+    'directory_no_results' => 'No airports match your filter criteria.',
+    'directory_try_adjust_filter' => 'Try adjusting search keywords, airport type, or selected country.',
+
+    // ------------------------------------------------------------------
+    // Airport Details (Show)
+    // ------------------------------------------------------------------
+    'show_page_title' => 'Airport Details — AeroFind',
+    'show_heading' => 'Airport Profile & Information',
+    'show_subtitle' => 'Detailed semantic airport data across the Southeast Asian region.',
+    'show_scheduled_service' => 'Scheduled Service:',
+    'show_scheduled_yes' => 'Yes (Regular Commercial)',
+    'show_scheduled_no' => 'No (Non-Commercial / Private)',
+    'show_label_city' => 'Location / City',
+    'show_label_codes' => 'ICAO / IATA Code',
+    'show_label_coordinates' => 'Coordinates (Lat, Long)',
+    'show_label_region' => 'Continent / Region',
+    'show_label_website' => 'Official Website',
+    'show_label_wikipedia' => 'Wikipedia Reference',
+    'show_label_contact' => 'Contact / Phone',
+    'show_btn_visit_website' => 'Visit Website',
+    'show_btn_open_article' => 'Open Article',
+    'show_btn_call' => 'Call',
+    'show_btn_open_nav_map' => 'Open Navigation Map',
+    'show_not_available' => 'Not available',
+    'show_btn_back' => 'Back to Search Results',
+
+    // ------------------------------------------------------------------
+    // Categories
+    // ------------------------------------------------------------------
+    'cat_location_title' => 'Airport Location Categories - AeroFind',
+    'cat_location_heading' => 'ASEAN Countries Directory',
+    'cat_location_sub' => 'Select a country to view the list of available airports in that region.',
+    'cat_iso_code' => 'ISO Code:',
+
+    'cat_phone_title' => 'Airport Contact & Web Categories - AeroFind',
+    'cat_phone_heading' => 'Airport Contact & Official Website Directory',
+    'cat_phone_sub' => 'Contact information and official web links for Southeast Asian airports.',
+    'cat_phone_empty' => 'No contact data available.',
+    'cat_label_phone' => 'Phone:',
+    'cat_label_website' => 'Official Website:',
+    'cat_label_wikipedia' => 'Wikipedia:',
+
+    'cat_operational_title' => 'Airport Operational Categories - AeroFind',
+    'cat_operational_heading' => 'Airport Operational Status',
+    'cat_operational_sub' => 'List of airports by operational status and scheduled flight services in Southeast Asia.',
+    'cat_operational_empty' => 'No operational data available.',
+    'cat_scheduled_status' => 'Scheduled Service:',
+    'cat_scheduled_yes' => 'Yes',
+    'cat_scheduled_no' => 'No',
+    'cat_scheduled_unknown' => 'Unknown',
+    'cat_airport_type' => 'Airport Type:',
+
+    // ------------------------------------------------------------------
+    // Airport Map
+    // ------------------------------------------------------------------
+    'map_page_title' => 'Airport Map - AeroFind',
+    'map_heading' => 'AeroFind Airport Map',
+    'map_sub' => 'Discover airport locations across Southeast Asia.',
+    'map_nearest_heading' => 'Nearest Airport Recommendations',
+    'map_select_city' => 'Select City/Municipality',
+    'map_btn_find_nearest' => 'Find Nearest Airports',
+    'map_select_city_alert' => 'Please select a city/municipality first.',
+    'map_nearest_from' => 'Nearest airports from :region',
+    'map_load_error' => 'Failed to load recommendation data.',
+
+    // ------------------------------------------------------------------
+    // Navigation
+    // ------------------------------------------------------------------
+    'nav_page_title' => 'Airport Navigation - AeroFind',
+    'nav_heading' => 'Airport Navigation',
+    'nav_sub' => 'Find travel routes and travel times to your destination airport.',
+    'nav_route_settings' => 'Route Settings',
+    'nav_origin_location' => 'Starting Location',
+    'nav_not_specified' => 'Not specified',
+    'nav_click_map_origin' => 'Click on the map to set starting location.',
+    'nav_destination_airport' => 'Destination Airport',
+    'nav_search_placeholder' => 'Search airport name or IATA code...',
+    'nav_selected_airport' => 'Selected destination airport',
+    'nav_change_airport' => 'Change airport',
+    'nav_btn_find_route' => 'Find Navigation Route',
+    'nav_btn_reset_route' => 'Reset Route',
+    'nav_mode_comparison' => 'Transport Mode Comparison',
+    'nav_mode_comparison_empty' => 'Travel time comparison will appear after finding a route.',
+    'nav_label_distance' => 'Distance',
+    'nav_label_duration' => 'Estimated Time',
+    'nav_prompt_set_locations' => 'Set starting location and destination airport to view routes.',
+    'nav_transit_google_maps' => 'View public transit schedule on Google Maps',
+    'nav_disclaimer' => 'Routes provided by OpenStreetMap and OSRM (FOSSGIS). Travel times for <b>Motorcycle</b> and <b>Public Transit</b> are estimates based on road routes, not real-time schedules. Actual travel conditions may vary.',
+    'nav_map_heading' => 'Navigation Map',
+    'nav_map_sub' => 'Click map to set starting location.',
+
+    'nav_mode_driving' => 'Car',
+    'nav_mode_motor' => 'Motorcycle',
+    'nav_mode_transit' => 'Public Transit',
+    'nav_mode_walking' => 'Walking',
+    'nav_mode_cycling' => 'Cycling',
+    'nav_mode_best' => 'Best Transport Mode',
+
+    'nav_unit_min' => 'min',
+    'nav_unit_hr' => 'hr',
+    'nav_unit_d' => 'd',
+    'nav_estimated' => 'estimated',
+    'nav_not_available' => 'Not available',
+    'nav_fastest' => 'Fastest:',
+    'nav_best_mode_prefix' => 'Best mode: ',
+    'nav_mode_prefix' => 'Mode: ',
+    'nav_safe_trip' => 'Have a safe trip!',
+    'nav_origin_selected' => 'Location selected on map',
+    'nav_origin_updated' => 'Starting location updated. Click "Find Navigation Route".',
+    'nav_origin_set' => 'Starting location set. Select destination airport.',
+    'nav_no_airports' => 'No airports found.',
+    'nav_invalid_coords' => 'Invalid airport coordinates.',
+    'nav_destination_selected' => 'Destination airport selected. Please search for routes.',
+    'nav_search_new_destination' => 'Please search for a new destination airport.',
+    'nav_click_map_prompt' => 'Please click the map to select a starting location.',
+    'nav_select_destination_prompt' => 'Please select a destination airport first.',
+    'nav_calculating' => 'Calculating routes for all transport modes...',
+    'nav_route_failed' => 'Failed to find route. The locations may not be connected by road, or please check your network connection.',
+    'nav_destination_fallback' => 'Destination Airport',
+
+    // ------------------------------------------------------------------
+    // Chatbot
+    // ------------------------------------------------------------------
+    'chatbot_page_title' => 'AI Assistant Chatbot — AeroFind',
+    'chatbot_heading' => 'ASEAN Airport AI Assistant',
+    'chatbot_sub' => 'Ask questions about airport profiles, locations, contacts, or semantic data using natural language.',
+    'chatbot_example_label' => 'Example questions:',
+    'chatbot_chip_medan' => 'Airports Near Medan',
+    'chatbot_chip_kno' => 'Kualanamu Profile',
+    'chatbot_chip_deli' => 'Deli Serdang Region',
+    'chatbot_chip_total' => 'Total Indonesia Airports',
+    'chatbot_input_placeholder' => 'Type your question or airport search here...',
+    'chatbot_btn_send' => 'Send',
+    'chatbot_welcome_msg' => 'Hello! I am AeroBot, virtual assistant of AeroFind. I can help you search for airport information, view complete profiles, and get recommendations for nearby airports based on city or municipality. How may I assist you today?',
+    'chatbot_prompt_medan' => 'What are the airports near Medan?',
+    'chatbot_prompt_kno' => 'Kualanamu airport profile',
+    'chatbot_prompt_deli' => 'Airports in Deli Serdang region',
+    'chatbot_prompt_total' => 'How many airports in Indonesia?',
+    'chatbot_loading_msg' => 'Please wait a moment, I am searching for airport information...',
+    'chatbot_server_error' => 'An error occurred on the server.',
+    'chatbot_no_reply_error' => 'Server did not return a response.',
+    'chatbot_sorry_error' => 'Sorry, an error occurred: ',
+
+    // ------------------------------------------------------------------
+    // ASEAN Countries & Common Responses
+    // ------------------------------------------------------------------
+    'country_id' => 'Indonesia',
+    'country_my' => 'Malaysia',
+    'country_sg' => 'Singapore',
+    'country_th' => 'Thailand',
+    'country_ph' => 'Philippines',
+    'country_vn' => 'Vietnam',
+    'country_kh' => 'Cambodia',
+    'country_la' => 'Laos',
+    'country_mm' => 'Myanmar',
+    'country_bn' => 'Brunei Darussalam',
+    'country_tl' => 'Timor-Leste',
+
+    'airport_not_found' => 'Airport not found',
+    'fuseki_failed' => 'Connection to Jena Fuseki failed: ',
+
+    // Pagination & general buttons
+    'pagination_first' => 'First',
+    'pagination_prev' => 'Prev',
+    'pagination_next' => 'Next',
+    'pagination_last' => 'Last',
+    'cat_btn_official_web' => 'Official Website ↗',
+    'cat_btn_wikipedia' => 'Wikipedia ↗',
+    'directory_showing_count' => 'Showing :count airports',
+    'directory_filter_type' => 'type',
+    'directory_filter_country' => 'country',
+
+    // Search Typo Suggestion
+    'search_did_you_mean' => 'Did you mean:',
+    'search_suggested_results' => 'Recommended airports you might be looking for:',
+
+    // Navigasi ala peta (pencarian tempat, petunjuk arah)
+    'nav_origin_search_placeholder' => 'Search address or place...',
+    'nav_use_my_location' => 'Use my location',
+    'nav_my_location' => 'My location',
+    'nav_locating' => 'Finding your location...',
+    'nav_geolocation_failed' => 'Could not get your location. Check the location permission in your browser.',
+    'nav_geocode_failed' => 'Place search failed. Please try again.',
+    'nav_no_places' => 'No places found.',
+    'nav_arrive_at' => 'Arrive around',
+    'nav_alt_routes' => 'Route options',
+    'nav_route_n' => 'Route',
+    'nav_directions' => 'Directions',
+    'nav_copy_link' => 'Copy route link',
+    'nav_link_copied' => 'Route link copied!',
+    'nav_dir_start' => 'Start your trip',
+    'nav_dir_start_on' => 'Start on :road',
+    'nav_dir_arrive' => 'Arrive at destination',
+    'nav_dir_continue' => 'Continue',
+    'nav_dir_onto' => 'onto :road',
+    'nav_dir_roundabout' => 'Enter the roundabout and take exit :n',
+    'nav_dir_exit_roundabout' => 'Exit the roundabout',
+    'nav_dir_ferry' => 'Take the ferry',
+    'nav_dir_left' => 'Turn left',
+    'nav_dir_right' => 'Turn right',
+    'nav_dir_slight_left' => 'Bear left',
+    'nav_dir_slight_right' => 'Bear right',
+    'nav_dir_sharp_left' => 'Sharp left',
+    'nav_dir_sharp_right' => 'Sharp right',
+    'nav_dir_straight' => 'Continue straight',
+    'nav_dir_uturn' => 'Make a U-turn',
+
+    // Saran pencarian dashboard
+    'welcome_suggest_none' => 'No airports found.',
+    'welcome_suggest_see_all' => 'See all :count results for ":query"',
+    'welcome_suggest_failed' => 'Could not load suggestions. Press Search to continue.',
+
+    // Operasi real-time bandara
+    'live_title' => 'Live Operations',
+    'live_loading' => 'Loading data...',
+    'live_updated' => 'Updated',
+    'live_weather' => 'Airport weather (METAR)',
+    'live_weather_unavailable' => 'Weather data is not available for this airport.',
+    'live_traffic' => 'Aircraft near the airport (40 km radius)',
+    'live_traffic_unavailable' => 'Aircraft data is temporarily unavailable. Retrying automatically.',
+    'live_no_aircraft' => 'No aircraft detected near the airport right now.',
+    'live_wind' => 'Wind',
+    'live_calm' => 'Calm',
+    'live_visibility' => 'Visibility',
+    'live_clouds' => 'Clouds',
+    'live_clear' => 'Clear',
+    'live_temperature' => 'Temperature',
+    'live_pressure' => 'Pressure (QNH)',
+    'live_observed' => 'Observation time',
+    'live_raw_metar' => 'Show raw METAR report',
+    'live_ground' => 'On ground',
+    'live_arriving' => 'Arriving',
+    'live_departing' => 'Departing',
+    'live_overflight' => 'Overflying',
+    'live_total' => 'Detected',
+    'live_altitude' => 'Altitude',
+    'live_traffic_note' => 'Flight phase is estimated from altitude and climb/descent rate. Aircraft without an ADS-B transponder are not detected.',
+    'live_cat_vfr' => 'Good weather',
+    'live_cat_mvfr' => 'Marginal',
+    'live_cat_ifr' => 'Instrument flying',
+    'live_cat_lifr' => 'Very poor',
+    'live_sources' => 'Sources: NOAA Aviation Weather Center (METAR) and OpenSky Network (ADS-B). Data refreshes automatically every 30 seconds and is informational only, not for flight navigation.',
+];

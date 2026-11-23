@@ -1,0 +1,377 @@
+<?php
+
+return [
+    // ------------------------------------------------------------------
+    // Navbar
+    // ------------------------------------------------------------------
+    'navbar_brand_sub' => 'Find',
+    'navbar_back_home' => 'Kembali ke Beranda',
+    'navbar_home' => 'Beranda',
+    'navbar_map' => 'Peta Interaktif',
+    'navbar_directory' => 'Direktori Bandara',
+
+    // ------------------------------------------------------------------
+    // Footer
+    // ------------------------------------------------------------------
+    'footer_desc' => 'AeroFind — Platform pencarian dan informasi bandara se-Asia Tenggara berbasis Web Semantik.',
+    'footer_rights' => 'Semua hak dilindungi undang-undang.',
+
+    // ------------------------------------------------------------------
+    // Halaman Utama (Welcome)
+    // ------------------------------------------------------------------
+    'welcome_page_title' => 'AeroFind — Pencarian Bandara ASEAN',
+    'welcome_hero_title' => 'Jelajahi Bandara di Asia Tenggara',
+    'welcome_hero_subtitle' => 'Temukan informasi lengkap bandara, kode IATA/ICAO, kontak, lokasi, status operasional, dan navigasi rute penerbangan di kawasan ASEAN.',
+    'welcome_search_placeholder' => 'Cari nama bandara, lokasi, kode, atau status di ASEAN...',
+    'welcome_search_btn' => 'Cari',
+
+    'welcome_cat_all' => 'Semua',
+    'welcome_cat_location' => 'Lokasi ASEAN',
+    'welcome_cat_contact' => 'Kontak & Web',
+    'welcome_cat_operational' => 'Operasional',
+
+    'welcome_search_results_for' => 'Hasil Pencarian untuk: ":query"',
+    'welcome_found_airports' => 'Ditemukan :count bandara',
+    'welcome_clear_search' => 'Hapus Pencarian',
+    'welcome_view_details' => 'Lihat Detail',
+    'welcome_no_airports_found' => 'Tidak ada bandara yang ditemukan.',
+    'welcome_try_other_keywords' => 'Coba cari dengan kata kunci lain seperti nama kota, kode IATA, atau negara.',
+
+    'welcome_stat_total' => 'Total Bandara',
+    'welcome_stat_total_sub' => 'Data bandara lengkap di Asia Tenggara',
+    'welcome_stat_countries' => 'Negara Terjangkau',
+    'welcome_stat_countries_sub' => 'Kawasan Asia Tenggara (ASEAN)',
+    'welcome_stat_commercial' => 'Penerbangan Komersial',
+    'welcome_stat_commercial_sub' => 'Memiliki layanan berjadwal aktif',
+    'welcome_stat_coverage' => 'Cakupan Dataset',
+    'welcome_stat_coverage_sub' => 'Bandara besar, sedang & kecil',
+
+    'welcome_what_can_you_do' => 'Apa yang Bisa Anda Lakukan?',
+    'welcome_what_can_you_do_sub' => 'Semua kebutuhan informasi bandara ASEAN Anda dalam satu tempat.',
+
+    'welcome_card_dir_title' => 'Direktori Bandara',
+    'welcome_card_dir_desc' => 'Jelajahi katalog lengkap berdasarkan tipe, negara, dan elevasi.',
+
+    'welcome_card_nearby_title' => 'Bandara Terdekat',
+    'welcome_card_nearby_desc' => 'Klik titik mana saja di peta untuk menemukan 5 bandara terdekat.',
+
+    'welcome_card_nav_title' => 'Navigasi Rute',
+    'welcome_card_nav_desc' => 'Bandingkan waktu tempuh dengan mobil, motor, sepeda, dan berjalan kaki.',
+
+    'welcome_card_bot_title' => 'Tanya AeroBot',
+    'welcome_card_bot_desc' => 'Temukan informasi bandara melalui AI percakapan.',
+
+    'welcome_feat_search_title' => 'Pencarian Pintar',
+    'welcome_feat_search_desc' => 'Cari bandara berdasarkan nama, kode ICAO/IATA, kota, atau negara dengan pencarian substring instan.',
+    'welcome_feat_nav_title' => 'Navigasi & Rute',
+    'welcome_feat_nav_desc' => 'Hitung rute perjalanan dan estimasi waktu dari lokasi Anda menuju bandara tujuan.',
+    'welcome_feat_rec_title' => 'Rekomendasi Terdekat',
+    'welcome_feat_rec_desc' => 'Temukan bandara terdekat berdasarkan lokasi GPS Anda atau kota pilihan.',
+    'welcome_feat_bot_title' => 'Asisten Chatbot AI',
+    'welcome_feat_bot_desc' => 'Tanyakan informasi bandara, profil, kontak, dan rekomendasi menggunakan bahasa alami.',
+    'welcome_btn_open_nav' => 'Buka Navigasi',
+    'welcome_btn_chat_bot' => 'Chat dengan Bot',
+
+    'welcome_featured_title' => 'Bandara Pilihan di Asia Tenggara',
+    'welcome_featured_sub' => 'Pusat penerbangan tersibuk di Asia Tenggara.',
+    'welcome_view_all' => 'Lihat semua',
+
+    'welcome_map_title' => 'Peta Persebaran Bandara',
+    'welcome_map_sub' => 'Visualisasi interaktif lokasi bandara di seluruh kawasan Asia Tenggara.',
+    'welcome_btn_open_full_map' => 'Buka Peta Navigasi Lengkap',
+    'welcome_map_locations_title' => 'Lokasi Bandara',
+    'welcome_map_loading' => 'Memuat data bandara...',
+    'welcome_map_footnote' => 'Peta didukung oleh OpenStreetMap dan Leaflet. Klik di mana saja pada peta untuk mencari bandara terdekat.',
+    'welcome_rec_title' => '5 Rekomendasi Bandara Terdekat',
+    'welcome_rec_click_hint' => 'Klik pada peta untuk menemukan 5 bandara terdekat.',
+    'welcome_rec_searching' => 'Mencari 5 bandara terdekat...',
+    'welcome_rec_found' => 'Ditemukan :count rekomendasi bandara berdasarkan lokasi Anda.',
+    'welcome_rec_empty' => 'Tidak ada rekomendasi bandara yang ditemukan.',
+    'welcome_rec_badge' => 'Rekomendasi #',
+    'welcome_rec_distance' => ':dist km dari lokasi Anda',
+    'welcome_rec_dist_na' => 'Jarak tidak tersedia',
+    'welcome_rec_view_profile' => 'Lihat Profil',
+    'welcome_rec_navigate' => 'Navigasi ke Bandara',
+    'welcome_rec_err_load' => 'Gagal memuat rekomendasi bandara.',
+    'welcome_rec_outside' => 'Lokasi Anda berada di luar Asia Tenggara.',
+    'welcome_rec_search_loc' => 'Lokasi Pencarian Anda',
+    'welcome_map_leaflet_fail' => 'Gagal memuat Leaflet.',
+    'welcome_map_airports_found' => ':count bandara ditemukan',
+
+    'welcome_bot_greeting_badge' => 'Hai, saya AeroBot!',
+
+    'welcome_js_your_location' => 'Lokasi Anda',
+    'welcome_js_showing_nearest' => 'Menampilkan 5 bandara terdekat dari lokasi Anda',
+    'welcome_js_distance' => 'Jarak: ~:dist km dari lokasi Anda',
+    'welcome_js_city' => 'Kota:',
+    'welcome_js_type' => 'Tipe:',
+    'welcome_js_nav_route' => 'Rute Navigasi',
+
+    // ------------------------------------------------------------------
+    // Direktori Bandara (Directory)
+    // ------------------------------------------------------------------
+    'directory_page_title' => 'Direktori Bandara - AeroFind',
+    'directory_heading' => 'Direktori Bandara ASEAN',
+    'directory_subtitle' => 'Jelajahi dan filter data bandara di seluruh kawasan Asia Tenggara berdasarkan tipe, negara, atau pencarian nama.',
+
+    'directory_type_all' => 'Semua Tipe',
+    'directory_type_large' => 'Bandara Besar',
+    'directory_type_medium' => 'Bandara Sedang',
+    'directory_type_small' => 'Bandara Kecil',
+
+    'directory_type_all_desc' => 'Tampilkan semua bandara',
+    'directory_type_large_desc' => 'Bandara komersial internasional utama',
+    'directory_type_medium_desc' => 'Bandara domestik & regional',
+    'directory_type_small_desc' => 'Bandara perintis & lapangan terbang',
+
+    'directory_search_placeholder' => 'Cari nama, kota, IATA, atau ICAO...',
+    'directory_all_countries' => 'Semua Negara',
+    'directory_sort_name' => 'Urutkan: Nama (A-Z)',
+    'directory_sort_elevation' => 'Urutkan: Elevasi Tertinggi',
+    'directory_btn_apply' => 'Terapkan',
+    'directory_btn_reset' => 'Reset',
+    'directory_elevation_unit' => 'm DPL',
+    'directory_view_details' => 'Lihat Detail',
+    'directory_no_results' => 'Tidak ada bandara yang cocok dengan filter Anda.',
+    'directory_try_adjust_filter' => 'Coba sesuaikan kata kunci pencarian, tipe bandara, atau pilihan negara.',
+
+    // ------------------------------------------------------------------
+    // Detail Bandara (Show)
+    // ------------------------------------------------------------------
+    'show_page_title' => 'Detail Bandara — AeroFind',
+    'show_heading' => 'Profil & Informasi Bandara',
+    'show_subtitle' => 'Informasi detail data semantik bandara di kawasan Asia Tenggara.',
+    'show_scheduled_service' => 'Layanan Terjadwal:',
+    'show_scheduled_yes' => 'Ya (Komersial Reguler)',
+    'show_scheduled_no' => 'Tidak (Non-Komersial / Privat)',
+    'show_label_city' => 'Lokasi / Kota',
+    'show_label_codes' => 'Kode ICAO / IATA',
+    'show_label_coordinates' => 'Koordinat (Lat, Long)',
+    'show_label_region' => 'Benua / Kawasan',
+    'show_label_website' => 'Situs Resmi',
+    'show_label_wikipedia' => 'Referensi Wikipedia',
+    'show_label_contact' => 'Kontak / Telepon',
+    'show_btn_visit_website' => 'Kunjungi Situs',
+    'show_btn_open_article' => 'Buka Artikel',
+    'show_btn_call' => 'Hubungi',
+    'show_btn_open_nav_map' => 'Buka Peta Navigasi',
+    'show_not_available' => 'Tidak tersedia',
+    'show_btn_back' => 'Kembali ke Hasil Pencarian',
+
+    // ------------------------------------------------------------------
+    // Kategori (Categories)
+    // ------------------------------------------------------------------
+    'cat_location_title' => 'Kategori Lokasi Bandara - AeroFind',
+    'cat_location_heading' => 'Direktori Negara ASEAN',
+    'cat_location_sub' => 'Pilih negara untuk melihat daftar bandara yang tersedia di kawasan tersebut.',
+    'cat_iso_code' => 'Kode ISO:',
+
+    'cat_phone_title' => 'Kategori Kontak & Web Bandara - AeroFind',
+    'cat_phone_heading' => 'Direktori Kontak & Situs Resmi Bandara',
+    'cat_phone_sub' => 'Informasi kontak dan tautan web resmi bandara di Asia Tenggara.',
+    'cat_phone_empty' => 'Tidak ada data kontak bandara yang tersedia.',
+    'cat_label_phone' => 'Telepon:',
+    'cat_label_website' => 'Situs Resmi:',
+    'cat_label_wikipedia' => 'Wikipedia:',
+
+    'cat_operational_title' => 'Kategori Operasional Bandara - AeroFind',
+    'cat_operational_heading' => 'Status Operasional Bandara',
+    'cat_operational_sub' => 'Daftar bandara berdasarkan status operasional dan layanan penerbangan berjadwal di kawasan Asia Tenggara.',
+    'cat_operational_empty' => 'Tidak ada data operasional bandara yang tersedia.',
+    'cat_scheduled_status' => 'Layanan Terjadwal:',
+    'cat_scheduled_yes' => 'Ya',
+    'cat_scheduled_no' => 'Tidak',
+    'cat_scheduled_unknown' => 'Tidak Diketahui',
+    'cat_airport_type' => 'Tipe Bandara:',
+
+    // ------------------------------------------------------------------
+    // Peta Bandara (Map)
+    // ------------------------------------------------------------------
+    'map_page_title' => 'Peta Bandara - AeroFind',
+    'map_heading' => 'Peta Bandara AeroFind',
+    'map_sub' => 'Temukan lokasi bandara di Asia Tenggara.',
+    'map_nearest_heading' => 'Rekomendasi Bandara Terdekat',
+    'map_select_city' => 'Pilih Kota/Kabupaten',
+    'map_btn_find_nearest' => 'Cari Bandara Terdekat',
+    'map_select_city_alert' => 'Pilih kota/kabupaten terlebih dahulu.',
+    'map_nearest_from' => 'Bandara terdekat dari :region',
+    'map_load_error' => 'Gagal memuat data rekomendasi.',
+
+    // ------------------------------------------------------------------
+    // Navigasi (Navigation)
+    // ------------------------------------------------------------------
+    'nav_page_title' => 'Navigasi Bandara - AeroFind',
+    'nav_heading' => 'Navigasi Bandara',
+    'nav_sub' => 'Temukan rute perjalanan menuju bandara tujuan Anda.',
+    'nav_route_settings' => 'Pengaturan Rute',
+    'nav_origin_location' => 'Lokasi Awal',
+    'nav_not_specified' => 'Belum ditentukan',
+    'nav_click_map_origin' => 'Klik peta untuk memilih lokasi awal.',
+    'nav_destination_airport' => 'Bandara Tujuan',
+    'nav_search_placeholder' => 'Cari nama bandara atau kode IATA...',
+    'nav_selected_airport' => 'Bandara tujuan terpilih',
+    'nav_change_airport' => 'Ganti bandara',
+    'nav_btn_find_route' => 'Cari Rute Navigasi',
+    'nav_btn_reset_route' => 'Atur Ulang',
+    'nav_mode_comparison' => 'Perbandingan Moda Transportasi',
+    'nav_mode_comparison_empty' => 'Perbandingan waktu akan muncul setelah rute dicari.',
+    'nav_label_distance' => 'Jarak',
+    'nav_label_duration' => 'Estimasi Waktu',
+    'nav_prompt_set_locations' => 'Tentukan lokasi awal dan bandara tujuan untuk melihat rute.',
+    'nav_transit_google_maps' => 'Lihat jadwal transportasi umum di Google Maps',
+    'nav_disclaimer' => 'Rute disediakan oleh OpenStreetMap dan OSRM (FOSSGIS). Waktu <b>Motor</b> dan <b>Transportasi umum</b> adalah perkiraan berdasarkan rute jalan raya, bukan data jadwal real-time. Estimasi dapat berbeda dari kondisi perjalanan sebenarnya.',
+    'nav_map_heading' => 'Peta Navigasi',
+    'nav_map_sub' => 'Klik peta untuk menentukan lokasi awal.',
+
+    'nav_mode_driving' => 'Mobil',
+    'nav_mode_motor' => 'Motor',
+    'nav_mode_transit' => 'Transportasi umum',
+    'nav_mode_walking' => 'Jalan kaki',
+    'nav_mode_cycling' => 'Bersepeda',
+    'nav_mode_best' => 'Moda transportasi terbaik',
+
+    'nav_unit_min' => 'mnt',
+    'nav_unit_hr' => 'jam',
+    'nav_unit_d' => 'hr',
+    'nav_estimated' => 'perkiraan',
+    'nav_not_available' => 'Tidak tersedia',
+    'nav_fastest' => 'Tercepat:',
+    'nav_best_mode_prefix' => 'Moda terbaik: ',
+    'nav_mode_prefix' => 'Moda: ',
+    'nav_safe_trip' => 'Selamat perjalanan!',
+    'nav_origin_selected' => 'Lokasi yang dipilih pada peta',
+    'nav_origin_updated' => 'Lokasi awal diperbarui. Klik "Cari Rute Navigasi".',
+    'nav_origin_set' => 'Lokasi awal berhasil ditentukan. Pilih bandara tujuan.',
+    'nav_no_airports' => 'Bandara tidak ditemukan.',
+    'nav_invalid_coords' => 'Koordinat bandara tidak valid.',
+    'nav_destination_selected' => 'Bandara tujuan berhasil dipilih. Silakan cari rute navigasi.',
+    'nav_search_new_destination' => 'Silakan cari bandara tujuan yang baru.',
+    'nav_click_map_prompt' => 'Silakan klik peta untuk menentukan lokasi awal.',
+    'nav_select_destination_prompt' => 'Silakan pilih bandara tujuan terlebih dahulu.',
+    'nav_calculating' => 'Sedang menghitung rute untuk semua moda transportasi...',
+    'nav_route_failed' => 'Rute gagal ditemukan. Lokasi mungkin tidak terhubung lewat jalan darat, atau periksa koneksi Anda.',
+    'nav_destination_fallback' => 'Bandara tujuan',
+
+    // ------------------------------------------------------------------
+    // Chatbot
+    // ------------------------------------------------------------------
+    'chatbot_page_title' => 'Chatbot Asisten — AeroFind',
+    'chatbot_heading' => 'Asisten AI Bandara ASEAN',
+    'chatbot_sub' => 'Tanyakan informasi seputar profil, lokasi, kontak, atau data semantik bandara menggunakan bahasa alami.',
+    'chatbot_example_label' => 'Contoh pertanyaan:',
+    'chatbot_chip_medan' => 'Bandara Dekat Medan',
+    'chatbot_chip_kno' => 'Profil Kualanamu',
+    'chatbot_chip_deli' => 'Daerah Deli Serdang',
+    'chatbot_chip_total' => 'Total Bandara Indonesia',
+    'chatbot_input_placeholder' => 'Ketik pertanyaan atau pencarian bandara di sini...',
+    'chatbot_btn_send' => 'Kirim',
+    'chatbot_welcome_msg' => 'Halo! Saya AeroBot, asisten virtual AeroFind. Saya dapat membantu kamu mencari informasi bandara, profil lengkap, hingga rekomendasi bandara terdekat berdasarkan lokasi kota atau kabupaten. Ada yang ingin kamu tanyakan?',
+    'chatbot_prompt_medan' => 'Bandara yang dekat Medan apa saja?',
+    'chatbot_prompt_kno' => 'Profil bandara Kualanamu',
+    'chatbot_prompt_deli' => 'Bandara daerah Deli Serdang',
+    'chatbot_prompt_total' => 'Berapa jumlah bandara di Indonesia?',
+    'chatbot_loading_msg' => 'Sebentar ya, saya sedang mencari informasi bandara...',
+    'chatbot_server_error' => 'Terjadi kesalahan pada server.',
+    'chatbot_no_reply_error' => 'Server tidak mengirimkan jawaban chatbot.',
+    'chatbot_sorry_error' => 'Maaf, terjadi kesalahan: ',
+
+    // ------------------------------------------------------------------
+    // Negara ASEAN & Respon Umum
+    // ------------------------------------------------------------------
+    'country_id' => 'Indonesia',
+    'country_my' => 'Malaysia',
+    'country_sg' => 'Singapura',
+    'country_th' => 'Thailand',
+    'country_ph' => 'Filipina',
+    'country_vn' => 'Vietnam',
+    'country_kh' => 'Kamboja',
+    'country_la' => 'Laos',
+    'country_mm' => 'Myanmar',
+    'country_bn' => 'Brunei Darussalam',
+    'country_tl' => 'Timor Leste',
+
+    'airport_not_found' => 'Bandara tidak ditemukan',
+    'fuseki_failed' => 'Koneksi ke Jena Fuseki gagal: ',
+
+    // Paginasi & tombol umum
+    'pagination_first' => 'Awal',
+    'pagination_prev' => 'Sebelumnya',
+    'pagination_next' => 'Berikutnya',
+    'pagination_last' => 'Akhir',
+    'cat_btn_official_web' => 'Situs Resmi ↗',
+    'cat_btn_wikipedia' => 'Wikipedia ↗',
+    'directory_showing_count' => 'Menampilkan :count bandara',
+    'directory_filter_type' => 'tipe',
+    'directory_filter_country' => 'negara',
+
+    // Saran Typo Pencarian
+    'search_did_you_mean' => 'Apakah maksud Anda:',
+    'search_suggested_results' => 'Rekomendasi bandara yang mungkin Anda cari:',
+
+    // Navigasi ala peta (pencarian tempat, petunjuk arah)
+    'nav_origin_search_placeholder' => 'Cari alamat atau tempat...',
+    'nav_use_my_location' => 'Gunakan lokasi saya',
+    'nav_my_location' => 'Lokasi saya',
+    'nav_locating' => 'Mencari lokasi Anda...',
+    'nav_geolocation_failed' => 'Tidak dapat mengambil lokasi Anda. Periksa izin lokasi di browser.',
+    'nav_geocode_failed' => 'Pencarian tempat gagal. Coba lagi.',
+    'nav_no_places' => 'Tempat tidak ditemukan.',
+    'nav_arrive_at' => 'Tiba sekitar',
+    'nav_alt_routes' => 'Pilihan rute',
+    'nav_route_n' => 'Rute',
+    'nav_directions' => 'Petunjuk Arah',
+    'nav_copy_link' => 'Salin tautan rute',
+    'nav_link_copied' => 'Tautan rute disalin!',
+    'nav_dir_start' => 'Mulai perjalanan',
+    'nav_dir_start_on' => 'Mulai di :road',
+    'nav_dir_arrive' => 'Tiba di tujuan',
+    'nav_dir_continue' => 'Lanjutkan',
+    'nav_dir_onto' => 'ke :road',
+    'nav_dir_roundabout' => 'Masuk bundaran, ambil jalan keluar ke-:n',
+    'nav_dir_exit_roundabout' => 'Keluar dari bundaran',
+    'nav_dir_ferry' => 'Naik feri',
+    'nav_dir_left' => 'Belok kiri',
+    'nav_dir_right' => 'Belok kanan',
+    'nav_dir_slight_left' => 'Serong kiri',
+    'nav_dir_slight_right' => 'Serong kanan',
+    'nav_dir_sharp_left' => 'Belok tajam ke kiri',
+    'nav_dir_sharp_right' => 'Belok tajam ke kanan',
+    'nav_dir_straight' => 'Lurus',
+    'nav_dir_uturn' => 'Putar balik',
+
+    // Saran pencarian dashboard
+    'welcome_suggest_none' => 'Bandara tidak ditemukan.',
+    'welcome_suggest_see_all' => 'Lihat semua :count hasil untuk ":query"',
+    'welcome_suggest_failed' => 'Saran pencarian gagal dimuat. Tekan Cari untuk melanjutkan.',
+
+    // Operasi real-time bandara
+    'live_title' => 'Operasi Real-time',
+    'live_loading' => 'Memuat data...',
+    'live_updated' => 'Diperbarui',
+    'live_weather' => 'Cuaca bandara (METAR)',
+    'live_weather_unavailable' => 'Data cuaca belum tersedia untuk bandara ini.',
+    'live_traffic' => 'Pesawat di sekitar bandara (radius 40 km)',
+    'live_traffic_unavailable' => 'Data pesawat sedang tidak tersedia. Mencoba lagi otomatis.',
+    'live_no_aircraft' => 'Tidak ada pesawat terdeteksi di sekitar bandara saat ini.',
+    'live_wind' => 'Angin',
+    'live_calm' => 'Tenang',
+    'live_visibility' => 'Jarak pandang',
+    'live_clouds' => 'Awan',
+    'live_clear' => 'Cerah',
+    'live_temperature' => 'Suhu',
+    'live_pressure' => 'Tekanan (QNH)',
+    'live_observed' => 'Waktu observasi',
+    'live_raw_metar' => 'Lihat laporan METAR mentah',
+    'live_ground' => 'Di darat',
+    'live_arriving' => 'Mendekat / mendarat',
+    'live_departing' => 'Lepas landas',
+    'live_overflight' => 'Melintas',
+    'live_total' => 'Terdeteksi',
+    'live_altitude' => 'Ketinggian',
+    'live_traffic_note' => 'Fase penerbangan diperkirakan dari ketinggian dan laju naik/turun. Pesawat tanpa transponder ADS-B tidak terdeteksi.',
+    'live_cat_vfr' => 'Cuaca baik',
+    'live_cat_mvfr' => 'Marginal',
+    'live_cat_ifr' => 'Terbang instrumen',
+    'live_cat_lifr' => 'Sangat buruk',
+    'live_sources' => 'Sumber: NOAA Aviation Weather Center (METAR) dan OpenSky Network (ADS-B). Data diperbarui otomatis tiap 30 detik, bersifat informasi dan bukan untuk keperluan navigasi penerbangan.',
+];

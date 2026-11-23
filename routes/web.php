@@ -9,6 +9,11 @@ use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\AirportRecommendationController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\NavigationController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AirlineController;
+use App\Http\Controllers\FlightController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\Admin\AdminController;
 
 // Rute Kategori Lokasi
 Route::get('/category/location', [AirportController::class, 'locationCategory'])->name('category.location');
@@ -109,3 +114,57 @@ Route::get('/lang/{locale}', function (string $locale) {
     session(['locale' => $locale]);
     return redirect()->back(fallback: '/');
 })->name('lang.switch');
+
+/*
+|--------------------------------------------------------------------------
+| Autentikasi
+|--------------------------------------------------------------------------
+*/
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+});
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+/*
+|--------------------------------------------------------------------------
+| Maskapai & jadwal penerbangan (publik)
+|--------------------------------------------------------------------------
+*/
+Route::get('/maskapai', [AirlineController::class, 'index'])->name('airlines.index');
+Route::get('/maskapai/{code}', [AirlineController::class, 'show'])->name('airlines.show');
+Route::get('/bandara/{iata}/maskapai', [AirlineController::class, 'byAirport'])->name('airports.airlines');
+
+Route::get('/penerbangan', [FlightController::class, 'index'])->name('flights.index');
+Route::get('/penerbangan/{id}', [FlightController::class, 'show'])->whereNumber('id')->name('flights.show');
+
+/*
+|--------------------------------------------------------------------------
+| Ticketing & transaksi (harus login)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+    Route::get('/tiket/{id}/pesan', [BookingController::class, 'create'])->whereNumber('id')->name('booking.create');
+    Route::post('/tiket/{id}/pesan', [BookingController::class, 'store'])->whereNumber('id')->name('booking.store');
+
+    Route::get('/pesanan', [BookingController::class, 'index'])->name('booking.index');
+    Route::get('/pesanan/{code}/pembayaran', [BookingController::class, 'payment'])->name('booking.payment');
+    Route::post('/pesanan/{code}/pembayaran', [BookingController::class, 'pay'])->name('booking.pay');
+    Route::get('/pesanan/{code}/tiket', [BookingController::class, 'success'])->name('booking.success');
+    Route::post('/pesanan/{code}/batal', [BookingController::class, 'cancel'])->name('booking.cancel');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Admin
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
+    Route::get('/maskapai', [AdminController::class, 'airlines'])->name('airlines');
+    Route::get('/penerbangan', [AdminController::class, 'flights'])->name('flights');
+    Route::get('/transaksi', [AdminController::class, 'transactions'])->name('transactions');
+    Route::get('/pengguna', [AdminController::class, 'users'])->name('users');
+});

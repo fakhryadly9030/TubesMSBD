@@ -1,5 +1,5 @@
 <!-- Navbar -->
-<nav class="w-full bg-[#7FA8D6]/90 backdrop-blur-md py-4 px-8 flex justify-between items-center shadow-md sticky top-0 z-40">
+<nav class="w-full bg-[#7FA8D6]/90 backdrop-blur-md py-4 px-8 flex flex-wrap gap-y-3 justify-between items-center shadow-md sticky top-0 z-40">
     <a href="{{ route('home') }}"
        class="flex items-center gap-3 cursor-pointer hover:scale-105 transition-transform duration-300">
 
@@ -13,7 +13,7 @@
 
     </a>
 
-    <div class="flex items-center space-x-6 text-white font-semibold">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-white font-semibold">
         @if(request()->routeIs('chatbot'))
             <!-- Special button when on Chatbot page -->
             <a href="{{ route('home') }}"
@@ -28,7 +28,27 @@
             <a href="{{ route('home') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">{{ __('messages.navbar_home') }}</a>
             <a href="{{ route('navigation.index') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">{{ __('messages.navbar_map') }}</a>
             <a href="{{ route('airports.directory') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">{{ __('messages.navbar_directory') }}</a>
+            <a href="{{ route('flights.index') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">Penerbangan</a>
+            <a href="{{ route('airlines.index') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">Maskapai</a>
         @endif
+
+        <!-- Akun -->
+        @auth
+            <div class="flex items-center gap-3 text-sm">
+                @if(auth()->user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}" class="bg-[#FFE08A] text-slate-700 px-4 py-1.5 rounded-full font-bold hover:shadow-md transition">Admin</a>
+                @endif
+                <a href="{{ route('booking.index') }}" class="hover:text-[#FFE08A] transition">Pesanan Saya</a>
+                <form method="POST" action="{{ route('logout') }}">@csrf
+                    <button class="bg-white/80 hover:bg-white text-[#7FA8D6] px-4 py-1.5 rounded-full font-bold transition shadow-sm">Keluar</button>
+                </form>
+            </div>
+        @else
+            <div class="flex items-center gap-2 text-sm">
+                <a href="{{ route('login') }}" class="hover:text-[#FFE08A] transition">Masuk</a>
+                <a href="{{ route('register') }}" class="bg-[#FFE08A] text-slate-700 px-4 py-1.5 rounded-full font-bold hover:shadow-md transition">Daftar</a>
+            </div>
+        @endauth
 
         <!-- Language Switcher ID / EN -->
         <div class="flex items-center gap-1 ml-2 bg-white/20 rounded-full p-1">

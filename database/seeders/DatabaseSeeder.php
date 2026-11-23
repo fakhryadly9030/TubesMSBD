@@ -20,6 +20,14 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('password')
         ]);
 
+        User::firstOrCreate([
+            'email' => 'admin@aerofind.test',
+        ], [
+            'name' => 'Admin AeroFind',
+            'password' => bcrypt('admin12345'),
+            'role' => 'admin',
+        ]);
+
         // Panggil RegionSeeder agar CSV wilayah ikut di-seed ke database
         $this->call([
             RegionSeeder::class,

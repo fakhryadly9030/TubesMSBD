@@ -1,0 +1,26 @@
+@extends('layouts.admin')
+@section('title', 'Pengguna')
+@section('heading', 'Pengguna')
+@section('subheading', 'Akun yang terdaftar di AeroFind.')
+
+@section('content')
+<div class="bg-white/80 backdrop-blur-md rounded-2xl border-2 border-white shadow-md overflow-x-auto">
+    <table class="w-full text-sm">
+        <thead class="bg-[#A8C6E7]/20 text-slate-600 text-left">
+            <tr><th class="px-6 py-3 font-semibold">Nama</th><th class="px-6 py-3 font-semibold">Email</th><th class="px-6 py-3 font-semibold">Peran</th><th class="px-6 py-3 font-semibold">Terdaftar</th></tr>
+        </thead>
+        <tbody class="divide-y divide-[#A8C6E7]/30">
+            @forelse($users as $u)
+                <tr class="hover:bg-[#FFF7D6]/60">
+                    <td class="px-6 py-3 font-bold text-slate-700">{{ $u->name }}</td>
+                    <td class="px-6 py-3">{{ $u->email }}</td>
+                    <td class="px-6 py-3"><span class="text-xs font-bold px-3 py-1 rounded-full {{ $u->role === 'admin' ? 'bg-[#FFE08A] text-slate-700' : 'bg-[#A8C6E7]/30 text-[#7FA8D6]' }}">{{ $u->role }}</span></td>
+                    <td class="px-6 py-3 text-slate-500">{{ $u->created_at?->format('d M Y') }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="4" class="px-6 py-8 text-center text-slate-500">Belum ada pengguna.</td></tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>
+@endsection

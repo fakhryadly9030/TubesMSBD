@@ -11,8 +11,9 @@ class RegionSeeder extends Seeder
     {
         $path = database_path('seeders/data/regions_southeast_asia.csv');
 
-        if (!file_exists($path)) {
+        if (! file_exists($path)) {
             $this->command->error("File CSV tidak ditemukan: $path");
+
             return;
         }
 
@@ -33,16 +34,18 @@ class RegionSeeder extends Seeder
 
         $handle = fopen($path, 'r');
 
-        if (!$handle) {
+        if (! $handle) {
             $this->command->error('File CSV gagal dibuka.');
+
             return;
         }
 
         $header = fgetcsv($handle, 0, ',', '"', '');
 
-        if (!$header) {
+        if (! $header) {
             fclose($handle);
             $this->command->error('Header CSV tidak ditemukan.');
+
             return;
         }
 
@@ -57,6 +60,7 @@ class RegionSeeder extends Seeder
 
             if (count($line) !== count($header)) {
                 $skipped++;
+
                 continue;
             }
 
@@ -65,41 +69,43 @@ class RegionSeeder extends Seeder
             $alpha3 = strtoupper(trim($r['country_code'] ?? ''));
 
             // Konversi kode negara
-            if (!isset($countryCodes[$alpha3])) {
+            if (! isset($countryCodes[$alpha3])) {
                 $skipped++;
+
                 continue;
             }
 
             if (
                 empty($r['region_name']) ||
-                !is_numeric($r['latitude'] ?? null) ||
-                !is_numeric($r['longitude'] ?? null)
+                ! is_numeric($r['latitude'] ?? null) ||
+                ! is_numeric($r['longitude'] ?? null)
             ) {
                 $skipped++;
+
                 continue;
             }
 
             $rows[] = [
-                'region_id'    => trim($r['region_id'] ?? ''),
-                'region_name'  => trim($r['region_name']),
-                'region_type'  => $r['region_type'] ?? null,
+                'region_id' => trim($r['region_id'] ?? ''),
+                'region_name' => trim($r['region_name']),
+                'region_type' => $r['region_type'] ?? null,
                 'country_code' => $countryCodes[$alpha3],
-                'latitude'     => (float) $r['latitude'],
-                'longitude'    => (float) $r['longitude'],
-                'created_at'   => now(),
-                'updated_at'   => now(),
+                'latitude' => (float) $r['latitude'],
+                'longitude' => (float) $r['longitude'],
+                'created_at' => now(),
+                'updated_at' => now(),
             ];
 
             if (count($rows) >= 500) {
-                DB::table('regions')->insert($rows);
+                DB::table('regions')->upsert($rows, ['region_id'], ['region_name', 'region_type', 'country_code', 'latitude', 'longitude', 'updated_at']);
 
                 $total += count($rows);
                 $rows = [];
             }
         }
 
-        if (!empty($rows)) {
-            DB::table('regions')->insert($rows);
+        if (! empty($rows)) {
+            DB::table('regions')->upsert($rows, ['region_id'], ['region_name', 'region_type', 'country_code', 'latitude', 'longitude', 'updated_at']);
             $total += count($rows);
         }
 

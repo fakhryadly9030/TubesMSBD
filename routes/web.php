@@ -1,19 +1,19 @@
 <?php
 
-use App\Services\FusekiService;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\AirlineController;
 use App\Http\Controllers\AirportController;
 use App\Http\Controllers\AirportLiveController;
 use App\Http\Controllers\AirportMapController;
-use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\AirportRecommendationController;
-use App\Http\Controllers\ChatbotController;
-use App\Http\Controllers\NavigationController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\AirlineController;
-use App\Http\Controllers\FlightController;
 use App\Http\Controllers\BookingController;
-use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\ChatbotController;
+use App\Http\Controllers\FlightController;
+use App\Http\Controllers\NavigationController;
+use App\Http\Controllers\ProfileController;
+use App\Services\FusekiService;
+use Illuminate\Support\Facades\Route;
 
 // Rute Kategori Lokasi
 Route::get('/category/location', [AirportController::class, 'locationCategory'])->name('category.location');
@@ -49,7 +49,7 @@ Route::view('/chatbot', 'chatbot')->name('chatbot');
 // API untuk komunikasi chatbot dengan Laravel dan Fuseki
 Route::post('/chatbot/send', [
     ChatbotController::class,
-    'chat'
+    'chat',
 ])->name('chatbot.send');
 
 // Rute Tes Fuseki (Bawaan)
@@ -74,7 +74,7 @@ SPARQL;
             'message' => 'Laravel successfully connected to Fuseki.',
             'data' => $result['results']['bindings'] ?? [],
         ]);
-    } catch (\Throwable $e) {
+    } catch (Throwable $e) {
         report($e);
 
         return response()->json([
@@ -93,13 +93,13 @@ Route::get(
 // Rute untuk daftar bandara untuk peta
 Route::get('/api/airports', [
     AirportMapController::class,
-    'index'
+    'index',
 ]);
 
 // Rute untuk Rekomendasi Bandara Terdekat (versi lengkap)
 Route::get('/api/regions', [
     AirportMapController::class,
-    'regions'
+    'regions',
 ]);
 
 // Rute untuk Navigasi Bandara
@@ -108,10 +108,11 @@ Route::get('/navigasi', [NavigationController::class, 'index'])
 
 // Rute Pergantian Bahasa
 Route::get('/lang/{locale}', function (string $locale) {
-    if (!in_array($locale, ['id', 'en'], true)) {
+    if (! in_array($locale, ['id', 'en'], true)) {
         abort(400);
     }
     session(['locale' => $locale]);
+
     return redirect()->back(fallback: '/');
 })->name('lang.switch');
 
@@ -146,6 +147,11 @@ Route::get('/penerbangan/{id}', [FlightController::class, 'show'])->whereNumber(
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::post('/profil/saldo', [ProfileController::class, 'topUp'])->name('profile.topup');
+
     Route::get('/tiket/{id}/pesan', [BookingController::class, 'create'])->whereNumber('id')->name('booking.create');
     Route::post('/tiket/{id}/pesan', [BookingController::class, 'store'])->whereNumber('id')->name('booking.store');
 

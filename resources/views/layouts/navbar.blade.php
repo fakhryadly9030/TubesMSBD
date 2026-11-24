@@ -39,6 +39,7 @@
                     <a href="{{ route('admin.dashboard') }}" class="bg-[#FFE08A] text-slate-700 px-4 py-1.5 rounded-full font-bold hover:shadow-md transition">Admin</a>
                 @endif
                 <a href="{{ route('booking.index') }}" class="hover:text-[#FFE08A] transition">Pesanan Saya</a>
+                <a href="{{ route('profile.show') }}" class="hover:text-[#FFE08A] transition">{{ auth()->user()->name }} &middot; {{ \App\Support\DummyData::rupiah(auth()->user()->balance) }}</a>
                 <form method="POST" action="{{ route('logout') }}">@csrf
                     <button class="bg-white/80 hover:bg-white text-[#7FA8D6] px-4 py-1.5 rounded-full font-bold transition shadow-sm">Keluar</button>
                 </form>

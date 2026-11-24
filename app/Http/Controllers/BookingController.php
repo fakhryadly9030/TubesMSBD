@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Support\DummyData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Alur tiket: isi data penumpang -> pembayaran -> e-ticket.
@@ -52,7 +54,7 @@ class BookingController extends Controller
         $flight = DummyData::flight($id, $data['date']) ?? abort(404);
         $classes = DummyData::seatClasses();
         $qty = count($data['passengers']);
-        $code = 'AF' . strtoupper(substr(md5(uniqid('', true)), 0, 6));
+        $code = 'AF'.strtoupper(substr(md5(uniqid('', true)), 0, 6));
 
         $bookings = session('bookings', []);
         $bookings[$code] = [
@@ -84,14 +86,37 @@ class BookingController extends Controller
         return view('booking.payment', ['booking' => $this->hydrate($booking)]);
     }
 
-    public function pay(Request $request, string $code): RedirectResponse
+    /**
+     * Bayar pesanan dengan saldo pengguna. Saldo dikunci dan dipotong dalam satu transaksi
+     * agar tidak bisa terpotong dua kali atau menjadi negatif.
+     */
+    public function pay(string $code): RedirectResponse
     {
-        $request->validate(['method' => ['required', 'in:Transfer Bank,E-Wallet,Kartu Kredit']]);
         $booking = $this->find($code);
+
+        if ($booking['status'] !== 'Menunggu Pembayaran') {
+            return redirect()->route('booking.index')->with('success', "Pesanan {$code} sudah diproses.");
+        }
+
+        $isPaid = DB::transaction(function () use ($booking): bool {
+            $user = User::query()->whereKey(auth()->id())->lockForUpdate()->firstOrFail();
+
+            if ($user->balance < $booking['total']) {
+                return false;
+            }
+
+            $user->decrement('balance', $booking['total']);
+
+            return true;
+        });
+
+        if (! $isPaid) {
+            return back()->withErrors(['balance' => 'Saldo tidak cukup. Silakan isi saldo di halaman profil.']);
+        }
 
         $bookings = session('bookings');
         $bookings[$code]['status'] = 'Lunas';
-        $bookings[$code]['method'] = $request->input('method');
+        $bookings[$code]['method'] = 'Saldo';
         session(['bookings' => $bookings]);
 
         return redirect()->route('booking.success', $booking['code']);
@@ -105,14 +130,33 @@ class BookingController extends Controller
         return view('booking.success', ['booking' => $this->hydrate($booking)]);
     }
 
+    /**
+     * Batalkan pesanan. Pesanan yang sudah lunas dikembalikan ke saldo pengguna.
+     */
     public function cancel(string $code): RedirectResponse
     {
-        $this->find($code);
+        $booking = $this->find($code);
+
+        if ($booking['status'] === 'Dibatalkan') {
+            return redirect()->route('booking.index');
+        }
+
+        $isRefunded = $booking['status'] === 'Lunas';
+
+        if ($isRefunded) {
+            DB::transaction(function () use ($booking): void {
+                User::query()->whereKey(auth()->id())->lockForUpdate()->increment('balance', $booking['total']);
+            });
+        }
+
         $bookings = session('bookings');
         $bookings[$code]['status'] = 'Dibatalkan';
         session(['bookings' => $bookings]);
 
-        return redirect()->route('booking.index')->with('success', "Pesanan {$code} dibatalkan.");
+        return redirect()->route('booking.index')->with(
+            'success',
+            $isRefunded ? "Pesanan {$code} dibatalkan, saldo dikembalikan." : "Pesanan {$code} dibatalkan."
+        );
     }
 
     private function find(string $code): array

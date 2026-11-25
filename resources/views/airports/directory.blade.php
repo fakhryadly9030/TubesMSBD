@@ -119,7 +119,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         @forelse($airports as $airport)
             @php
-                $meta = $types[$airport['type'] ?? ''] ?? ['label' => 'Other', 'badge' => 'bg-slate-100 text-slate-600'];
+                $meta = $types[$airport['type'] ?? ''] ?? ['label' => __('messages.directory_type_other'), 'badge' => 'bg-slate-100 text-slate-600'];
                 $elev = isset($airport['elevation_ft']) ? round($airport['elevation_ft'] * 0.3048) : null;
             @endphp
 
@@ -132,7 +132,7 @@
 
                         <div class="flex items-center gap-2 text-slate-400">
                             @if(!empty($airport['home_link']))
-                                <a href="{{ $airport['home_link'] }}" target="_blank" rel="noopener noreferrer" title="Official website" class="hover:text-[#7FA8D6] transition">
+                                <a href="{{ $airport['home_link'] }}" target="_blank" rel="noopener noreferrer" title="{{ __('messages.show_label_website') }}" class="hover:text-[#7FA8D6] transition">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                 </a>
                             @endif
@@ -171,7 +171,7 @@
 
                 <a href="{{ route('airports.show', $airport['airport_id']) }}"
                    class="mt-5 self-start inline-flex items-center gap-1.5 px-4 py-2 bg-[#7FA8D6] hover:bg-[#6893C7] text-white text-xs font-semibold rounded-xl transition shadow-sm">
-                 View Details
+                    {{ __('messages.directory_view_details') }}
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
             </div>

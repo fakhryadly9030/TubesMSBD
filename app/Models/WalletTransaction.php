@@ -58,6 +58,9 @@ class WalletTransaction extends Model
 
     public function typeLabel(): string
     {
-        return self::TYPE_LABELS[$this->type] ?? $this->type;
+        $key = 'messages.wallet_tx_type_'.$this->type;
+        $translated = __($key);
+
+        return $translated !== $key ? $translated : (self::TYPE_LABELS[$this->type] ?? $this->type);
     }
 }

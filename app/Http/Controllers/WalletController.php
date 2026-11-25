@@ -78,11 +78,11 @@ class WalletController extends Controller
             return back()->withErrors(['topup' => $exception->getMessage()]);
         }
 
-        $message = 'Saldo '.Format::rupiah($topup->amount).' berhasil ditambahkan.';
+        $message = __('messages.wallet_flash_topup_success', ['amount' => Format::rupiah($topup->amount)]);
         $returnTo = $request->session()->pull('wallet.return_to');
 
         return $this->isSafeReturnPath($returnTo)
-            ? redirect($returnTo)->with('success', $message.' Silakan lanjutkan pembayaran tiket.')
+            ? redirect($returnTo)->with('success', $message.' '.__('messages.wallet_flash_continue_payment'))
             : redirect()->route('wallet.index')->with('success', $message);
     }
 
@@ -91,10 +91,10 @@ class WalletController extends Controller
         $topup = $this->findOwned($request, $reference);
 
         if (! $this->wallet->cancelTopup($request->user(), $topup)) {
-            return redirect()->route('wallet.index')->withErrors(['topup' => "Top up {$topup->reference} sudah tidak bisa dibatalkan."]);
+            return redirect()->route('wallet.index')->withErrors(['topup' => __('messages.wallet_err_cannot_cancel', ['ref' => $topup->reference])]);
         }
 
-        return redirect()->route('wallet.index')->with('success', "Top up {$topup->reference} dibatalkan.");
+        return redirect()->route('wallet.index')->with('success', __('messages.wallet_flash_cancelled', ['ref' => $topup->reference]));
     }
 
     private function findOwned(Request $request, string $reference): WalletTopup

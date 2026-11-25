@@ -38,16 +38,16 @@ class ManualFlightRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'airline_id' => 'maskapai',
-            'flight_number' => 'nomor penerbangan',
-            'departure_iata' => 'bandara asal',
-            'arrival_iata' => 'bandara tujuan',
-            'flight_date' => 'tanggal',
-            'departure_time' => 'jam berangkat',
-            'arrival_time' => 'jam tiba',
-            'seats_total' => 'jumlah kursi',
-            'base_price' => 'harga dasar',
-            'repeat_days' => 'jumlah hari',
+            'airline_id' => __('messages.attr_airline_id'),
+            'flight_number' => __('messages.attr_flight_number'),
+            'departure_iata' => __('messages.attr_departure_iata'),
+            'arrival_iata' => __('messages.attr_arrival_iata'),
+            'flight_date' => __('messages.attr_flight_date'),
+            'departure_time' => __('messages.attr_departure_time'),
+            'arrival_time' => __('messages.attr_arrival_time'),
+            'seats_total' => __('messages.attr_seats_total'),
+            'base_price' => __('messages.attr_base_price'),
+            'repeat_days' => __('messages.attr_repeat_days'),
         ];
     }
 }

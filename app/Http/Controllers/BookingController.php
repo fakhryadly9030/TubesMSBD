@@ -44,7 +44,7 @@ class BookingController extends Controller
 
         if (! $flight->bisa_dipesan) {
             return redirect()->route('flights.show', $flight->id)
-                ->withErrors(['booking' => 'Penerbangan ini sudah tidak bisa dipesan.']);
+                ->withErrors(['booking' => __('messages.booking_err_unbookable')]);
         }
 
         $seatClass = SeatClass::query()->find($request->query('class')) ?? SeatClass::query()->ordered()->firstOrFail();
@@ -87,7 +87,7 @@ class BookingController extends Controller
         }
 
         return redirect()->route('booking.payment', $booking->booking_code)
-            ->with('success', 'Kursi ditahan sampai '.$booking->expires_at->setTimezone('Asia/Jakarta')->format('H:i').' WIB. Selesaikan pembayaran sebelum waktu habis.');
+            ->with('success', __('messages.booking_flash_held', ['time' => $booking->expires_at->setTimezone('Asia/Jakarta')->format('H:i')]));
     }
 
     public function payment(Request $request, string $code): View|RedirectResponse
@@ -100,7 +100,7 @@ class BookingController extends Controller
         }
 
         if (! $booking->isPending()) {
-            return redirect()->route('booking.index')->withErrors(['booking' => "Pesanan {$booking->booking_code} berstatus {$booking->statusLabel()}."]);
+            return redirect()->route('booking.index')->withErrors(['booking' => __('messages.booking_err_not_pending', ['code' => $booking->booking_code, 'status' => $booking->statusLabel()])]);
         }
 
         return view('booking.payment', ['booking' => $booking->load(['schedule', 'seatClass', 'passengers'])]);
@@ -117,7 +117,7 @@ class BookingController extends Controller
         }
 
         return redirect()->route('booking.success', $booking->booking_code)
-            ->with('success', 'Pembayaran berhasil. E-tiket sudah terbit.');
+            ->with('success', __('messages.booking_flash_paid'));
     }
 
     public function success(Request $request, string $code): View
@@ -144,8 +144,8 @@ class BookingController extends Controller
         return redirect()->route('booking.index')->with(
             'success',
             $refund > 0
-                ? "Pesanan {$booking->booking_code} dibatalkan, ".Format::rupiah($refund).' dikembalikan ke saldo.'
-                : "Pesanan {$booking->booking_code} dibatalkan."
+                ? __('messages.booking_flash_cancelled_refund', ['code' => $booking->booking_code, 'amount' => Format::rupiah($refund)])
+                : __('messages.booking_flash_cancelled', ['code' => $booking->booking_code])
         );
     }
 

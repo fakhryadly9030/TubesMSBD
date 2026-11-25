@@ -11,7 +11,7 @@ class EnsureAdmin
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user() || $request->user()->role !== 'admin') {
-            abort(403, 'Halaman ini khusus admin.');
+            abort(403, __('messages.admin_only'));
         }
 
         return $next($request);

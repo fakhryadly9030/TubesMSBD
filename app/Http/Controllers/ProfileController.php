@@ -33,7 +33,7 @@ class ProfileController extends Controller
 
         $user->update($data);
 
-        return redirect()->route('profile.show')->with('success', 'Profil berhasil diperbarui.');
+        return redirect()->route('profile.show')->with('success', __('messages.profile_flash_updated'));
     }
 
     public function updatePassword(Request $request): RedirectResponse
@@ -45,6 +45,6 @@ class ProfileController extends Controller
 
         $request->user()->update(['password' => $data['password']]);
 
-        return redirect()->route('profile.show')->with('success', 'Password berhasil diganti.');
+        return redirect()->route('profile.show')->with('success', __('messages.profile_flash_password'));
     }
 }

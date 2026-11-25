@@ -2,13 +2,13 @@
     <table class="w-full text-sm">
         <thead class="bg-[#A8C6E7]/20 text-slate-600 text-left">
             <tr>
-                <th class="px-6 py-3 font-semibold">Kode</th>
-                <th class="px-6 py-3 font-semibold">Pelanggan</th>
-                <th class="px-6 py-3 font-semibold">Penerbangan</th>
-                <th class="px-6 py-3 font-semibold">Pax</th>
-                <th class="px-6 py-3 font-semibold">Total</th>
-                <th class="px-6 py-3 font-semibold">Status</th>
-                <th class="px-6 py-3 font-semibold">Dipesan</th>
+                <th class="px-6 py-3 font-semibold">{{ __('messages.admin_tx_col_code') }}</th>
+                <th class="px-6 py-3 font-semibold">{{ __('messages.admin_tx_col_customer') }}</th>
+                <th class="px-6 py-3 font-semibold">{{ __('messages.admin_tx_col_flight') }}</th>
+                <th class="px-6 py-3 font-semibold">{{ __('messages.admin_tx_col_pax') }}</th>
+                <th class="px-6 py-3 font-semibold">{{ __('messages.admin_tx_col_total') }}</th>
+                <th class="px-6 py-3 font-semibold">{{ __('messages.admin_col_status') }}</th>
+                <th class="px-6 py-3 font-semibold">{{ __('messages.admin_tx_col_ordered') }}</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-[#A8C6E7]/30">
@@ -23,7 +23,7 @@
                     <td class="px-6 py-3 text-slate-500 whitespace-nowrap">{{ $booking->created_at->setTimezone('Asia/Jakarta')->format('d M Y H:i') }}</td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="px-6 py-8 text-center text-slate-500">Belum ada pesanan.</td></tr>
+                <tr><td colspan="7" class="px-6 py-8 text-center text-slate-500">{{ __('messages.admin_tx_empty_bookings') }}</td></tr>
             @endforelse
         </tbody>
     </table>

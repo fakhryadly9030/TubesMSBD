@@ -28,27 +28,27 @@
             <a href="{{ route('home') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">{{ __('messages.navbar_home') }}</a>
             <a href="{{ route('navigation.index') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">{{ __('messages.navbar_map') }}</a>
             <a href="{{ route('airports.directory') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">{{ __('messages.navbar_directory') }}</a>
-            <a href="{{ route('flights.index') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">Penerbangan</a>
-            <a href="{{ route('airlines.index') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">Maskapai</a>
+            <a href="{{ route('flights.index') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">{{ __('messages.navbar_flights') }}</a>
+            <a href="{{ route('airlines.index') }}" class="hover:text-[#FFE08A] hover:-translate-y-1 transition-all duration-300">{{ __('messages.navbar_airlines') }}</a>
         @endif
 
         <!-- Akun -->
         @auth
             <div class="flex items-center gap-3 text-sm">
                 @if(auth()->user()->role === 'admin')
-                    <a href="{{ route('admin.dashboard') }}" class="bg-[#FFE08A] text-slate-700 px-4 py-1.5 rounded-full font-bold hover:shadow-md transition">Admin</a>
+                    <a href="{{ route('admin.dashboard') }}" class="bg-[#FFE08A] text-slate-700 px-4 py-1.5 rounded-full font-bold hover:shadow-md transition">{{ __('messages.navbar_admin') }}</a>
                 @endif
-                <a href="{{ route('booking.index') }}" class="hover:text-[#FFE08A] transition">Pesanan Saya</a>
-                <a href="{{ route('wallet.index') }}" class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-full transition" title="Dompet">{{ \App\Support\Format::rupiah(auth()->user()->balance) }}</a>
+                <a href="{{ route('booking.index') }}" class="hover:text-[#FFE08A] transition">{{ __('messages.navbar_my_bookings') }}</a>
+                <a href="{{ route('wallet.index') }}" class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-full transition" title="{{ __('messages.navbar_wallet') }}">{{ \App\Support\Format::rupiah(auth()->user()->balance) }}</a>
                 <a href="{{ route('profile.show') }}" class="hover:text-[#FFE08A] transition">{{ auth()->user()->name }}</a>
                 <form method="POST" action="{{ route('logout') }}">@csrf
-                    <button class="bg-white/80 hover:bg-white text-[#7FA8D6] px-4 py-1.5 rounded-full font-bold transition shadow-sm">Keluar</button>
+                    <button class="bg-white/80 hover:bg-white text-[#7FA8D6] px-4 py-1.5 rounded-full font-bold transition shadow-sm">{{ __('messages.navbar_logout') }}</button>
                 </form>
             </div>
         @else
             <div class="flex items-center gap-2 text-sm">
-                <a href="{{ route('login') }}" class="hover:text-[#FFE08A] transition">Masuk</a>
-                <a href="{{ route('register') }}" class="bg-[#FFE08A] text-slate-700 px-4 py-1.5 rounded-full font-bold hover:shadow-md transition">Daftar</a>
+                <a href="{{ route('login') }}" class="hover:text-[#FFE08A] transition">{{ __('messages.navbar_login') }}</a>
+                <a href="{{ route('register') }}" class="bg-[#FFE08A] text-slate-700 px-4 py-1.5 rounded-full font-bold hover:shadow-md transition">{{ __('messages.navbar_register') }}</a>
             </div>
         @endauth
 

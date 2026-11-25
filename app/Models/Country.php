@@ -23,5 +23,12 @@ class Country extends Model
     {
         return $this->hasMany(Airline::class, 'country_code', 'code');
     }
-}
 
+    public function localizedName(): string
+    {
+        $key = 'messages.country_'.strtolower((string) $this->code);
+        $translated = __($key);
+
+        return $translated !== $key ? $translated : $this->name;
+    }
+}

@@ -133,27 +133,22 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 /*
 |--------------------------------------------------------------------------
-| Maskapai & jadwal penerbangan (publik, data dari PostgreSQL + AirLabs)
-|--------------------------------------------------------------------------
-*/
-Route::get('/maskapai', [AirlineController::class, 'index'])->name('airlines.index');
-Route::get('/maskapai/{code}', [AirlineController::class, 'show'])->name('airlines.show');
-Route::get('/bandara/{iata}/maskapai', [AirlineController::class, 'byAirport'])->name('airports.airlines');
-
-Route::get('/penerbangan', [FlightController::class, 'index'])->name('flights.index');
-Route::get('/penerbangan/{id}', [FlightController::class, 'show'])->whereNumber('id')->name('flights.show');
-
-// Status penerbangan real-time (dipanggil berkala oleh browser)
-Route::get('/api/penerbangan/status', [FlightController::class, 'status'])
-    ->middleware('throttle:30,1')
-    ->name('flights.status');
-
-/*
-|--------------------------------------------------------------------------
-| Ticketing, dompet & transaksi (harus login)
+| Maskapai, jadwal penerbangan, ticketing, dompet & transaksi (harus login)
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
+    Route::get('/maskapai', [AirlineController::class, 'index'])->name('airlines.index');
+    Route::get('/maskapai/{code}', [AirlineController::class, 'show'])->name('airlines.show');
+    Route::get('/bandara/{iata}/maskapai', [AirlineController::class, 'byAirport'])->name('airports.airlines');
+
+    Route::get('/penerbangan', [FlightController::class, 'index'])->name('flights.index');
+    Route::get('/penerbangan/{id}', [FlightController::class, 'show'])->whereNumber('id')->name('flights.show');
+
+    // Status penerbangan real-time (dipanggil berkala oleh browser)
+    Route::get('/api/penerbangan/status', [FlightController::class, 'status'])
+        ->middleware('throttle:30,1')
+        ->name('flights.status');
+
     Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');

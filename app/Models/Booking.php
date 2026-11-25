@@ -96,7 +96,19 @@ class Booking extends Model
 
     public function statusLabel(): string
     {
-        return self::STATUS_LABELS[$this->status] ?? $this->status;
+        return self::localizedStatusLabel($this->status);
+    }
+
+    public static function localizedStatusLabel(?string $status): string
+    {
+        if ($status === null || $status === '') {
+            return __('messages.booking_status_created');
+        }
+
+        $key = 'messages.booking_status_'.$status;
+        $translated = __($key);
+
+        return $translated !== $key ? $translated : (self::STATUS_LABELS[$status] ?? $status);
     }
 
     public function isPending(): bool

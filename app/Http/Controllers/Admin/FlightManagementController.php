@@ -62,14 +62,14 @@ class FlightManagementController extends Controller
         });
 
         if ($created === []) {
-            return back()->withInput()->withErrors(['flight_number' => 'Semua tanggal yang dipilih sudah punya penerbangan '.$airline->iata_code.$data['flight_number'].'.']);
+            return back()->withInput()->withErrors(['flight_number' => __('messages.admin_flight_err_all_exist', ['flight' => $airline->iata_code.$data['flight_number']])]);
         }
 
         $this->activity->log('admin.flight.created', $created[0], ['count' => count($created), 'flight_iata' => $created[0]->flight_iata]);
 
-        $message = count($created).' jadwal '.$created[0]->flight_iata.' ditambahkan.';
+        $message = __('messages.admin_flight_flash_created', ['count' => count($created), 'flight' => $created[0]->flight_iata]);
         if ($skipped !== []) {
-            $message .= ' Dilewati karena sudah ada: '.implode(', ', $skipped).'.';
+            $message .= ' '.__('messages.admin_flight_flash_skipped', ['dates' => implode(', ', $skipped)]);
         }
 
         return redirect()->route('admin.flights', ['source' => 'manual'])->with('success', $message);
@@ -77,7 +77,7 @@ class FlightManagementController extends Controller
 
     public function edit(Flight $flight): View
     {
-        abort_unless($flight->source === 'manual', 403, 'Hanya jadwal manual yang bisa diubah. Jadwal AirLabs diperbarui lewat sinkronisasi.');
+        abort_unless($flight->source === 'manual', 403, __('messages.admin_flight_err_edit_manual_only'));
 
         return view('admin.flight-form', $this->formData($flight));
     }
@@ -92,7 +92,7 @@ class FlightManagementController extends Controller
         $sold = $flight->seats_total - $flight->seats_available;
 
         if ($attributes['seats_total'] < $sold) {
-            return back()->withInput()->withErrors(['seats_total' => "Sudah ada {$sold} kursi terjual/ditahan, jumlah kursi tidak boleh kurang dari itu."]);
+            return back()->withInput()->withErrors(['seats_total' => __('messages.admin_flight_err_seats_less', ['sold' => $sold])]);
         }
 
         $duplicate = Flight::query()
@@ -102,11 +102,11 @@ class FlightManagementController extends Controller
             ->exists();
 
         if ($duplicate) {
-            return back()->withInput()->withErrors(['flight_number' => 'Sudah ada penerbangan '.$attributes['flight_iata'].' pada tanggal itu.']);
+            return back()->withInput()->withErrors(['flight_number' => __('messages.admin_flight_err_duplicate', ['flight' => $attributes['flight_iata']])]);
         }
 
         if ($flight->bookings()->exists() && ($flight->departure_airport_id !== $attributes['departure_airport_id'] || $flight->arrival_airport_id !== $attributes['arrival_airport_id'])) {
-            return back()->withInput()->withErrors(['departure_iata' => 'Rute tidak bisa diubah karena penerbangan ini sudah punya pesanan.']);
+            return back()->withInput()->withErrors(['departure_iata' => __('messages.admin_flight_err_route_booked')]);
         }
 
         $isCancelling = $flight->status !== 'cancelled' && $attributes['status'] === 'cancelled';
@@ -117,11 +117,11 @@ class FlightManagementController extends Controller
         ]));
         $this->activity->log('admin.flight.updated', $flight, ['flight_iata' => $flight->flight_iata]);
 
-        $message = "Jadwal {$flight->flight_iata} tanggal {$flight->flight_date->format('d M Y')} diperbarui.";
+        $message = __('messages.admin_flight_flash_updated', ['flight' => $flight->flight_iata, 'date' => $flight->flight_date->format('d M Y')]);
 
         if ($isCancelling) {
             $refunded = $this->cancellation->cancel($flight);
-            $message .= " Penerbangan dibatalkan; {$refunded} pesanan lunas direfund penuh ke saldo.";
+            $message .= ' '.__('messages.admin_flight_flash_cancelled_refund', ['count' => $refunded]);
         }
 
         return redirect()->route('admin.flights', ['source' => 'manual'])->with('success', $message);
@@ -137,7 +137,7 @@ class FlightManagementController extends Controller
         } catch (QueryException $exception) {
             // 23503 = foreign_key_violation: masih ada pesanan yang merujuk penerbangan ini.
             if (($exception->errorInfo[0] ?? null) === '23503') {
-                return back()->withErrors(['flight' => "Jadwal {$flight->flight_iata} tidak bisa dihapus karena sudah punya pesanan. Ubah statusnya menjadi Dibatalkan saja."]);
+                return back()->withErrors(['flight' => __('messages.admin_flight_err_delete_booked', ['flight' => $flight->flight_iata])]);
             }
 
             throw $exception;
@@ -145,7 +145,7 @@ class FlightManagementController extends Controller
 
         $this->activity->log('admin.flight.deleted', null, ['flight_iata' => $flight->flight_iata, 'flight_date' => $flight->flight_date->toDateString()]);
 
-        return back()->with('success', "Jadwal {$flight->flight_iata} dihapus.");
+        return back()->with('success', __('messages.admin_flight_flash_deleted', ['flight' => $flight->flight_iata]));
     }
 
     /**

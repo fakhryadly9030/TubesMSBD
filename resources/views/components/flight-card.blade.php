@@ -7,9 +7,9 @@
             <p class="font-bold text-slate-700 leading-tight">{{ $flight->airline_name }}</p>
             <p class="text-xs text-slate-500">{{ $flight->flight_iata }}@if($flight->aircraft_icao) &middot; {{ $flight->aircraft_icao }}@endif</p>
             @if($flight->isRealtime())
-                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-emerald-600"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Realtime AirLabs</span>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-emerald-600"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>{{ __('messages.flight_card_realtime') }}</span>
             @else
-                <span class="text-[10px] font-bold uppercase tracking-wide text-slate-400" title="Diproyeksikan dari jadwal harian penerbangan yang sama">Jadwal reguler</span>
+                <span class="text-[10px] font-bold uppercase tracking-wide text-slate-400" title="{{ __('messages.flight_card_projected_title') }}">{{ __('messages.flight_card_regular') }}</span>
             @endif
         </div>
     </div>
@@ -21,7 +21,7 @@
             <p class="text-xs text-slate-500">{{ $flight->dep_city }}</p>
         </div>
         <div class="flex-1 text-center px-2">
-            <p class="text-xs text-slate-500">{{ $flight->durationLabel() }} &middot; Langsung</p>
+            <p class="text-xs text-slate-500">{{ $flight->durationLabel() }} &middot; {{ __('messages.flight_card_direct') }}</p>
             <div class="flex items-center gap-1 my-1">
                 <span class="h-2 w-2 rounded-full bg-[#7FA8D6]"></span>
                 <span class="flex-1 border-t-2 border-dashed border-[#A8C6E7]"></span>
@@ -40,12 +40,12 @@
     </div>
 
     <div class="md:w-44 shrink-0 md:text-right">
-        <p class="text-xs text-slate-500">mulai dari</p>
+        <p class="text-xs text-slate-500">{{ __('messages.flight_card_from_price') }}</p>
         <p class="text-xl font-bold text-[#E0A93B]">{{ \App\Support\Format::rupiah($flight->harga_mulai) }}</p>
-        <p class="text-xs text-slate-500 mb-2" data-seats>Sisa {{ $flight->seats_available }} kursi</p>
+        <p class="text-xs text-slate-500 mb-2" data-seats>{{ __('messages.flight_card_seats_left', ['count' => $flight->seats_available]) }}</p>
         @if($action && $flight->bisa_dipesan)
             <a href="{{ route('flights.show', $flight->id) }}"
-               class="inline-block bg-[#7FA8D6] hover:bg-[#6c96c6] text-white text-sm font-semibold px-5 py-2 rounded-full transition shadow-sm">Pilih</a>
+               class="inline-block bg-[#7FA8D6] hover:bg-[#6c96c6] text-white text-sm font-semibold px-5 py-2 rounded-full transition shadow-sm">{{ __('messages.flight_card_select') }}</a>
         @endif
     </div>
 </div>

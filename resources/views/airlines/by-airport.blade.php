@@ -1,15 +1,15 @@
 @extends('layouts.app')
-@section('title', 'Papan Penerbangan '.$airport->iata_code.' | AeroFind')
+@section('title', __('messages.airport_board_page_title', ['iata' => $airport->iata_code]))
 
 @section('content')
-<a href="{{ route('airports.directory') }}" class="text-sm font-semibold text-[#7FA8D6] hover:underline">&larr; Direktori bandara</a>
+<a href="{{ route('airports.directory') }}" class="text-sm font-semibold text-[#7FA8D6] hover:underline">&larr; {{ __('messages.airport_board_back') }}</a>
 
 <div class="mt-4 mb-8">
     <p class="text-sm font-bold uppercase tracking-wider text-[#E0A93B]">{{ $airport->iata_code }} &middot; {{ \App\Support\AirportTimezone::label($airport->timezone) }}</p>
     <h1 class="text-3xl md:text-4xl font-bold text-[#7FA8D6]">{{ $airport->name }}</h1>
-    <p class="text-slate-600 mt-1">{{ $airport->municipality }}, {{ $airport->iso_country }} &middot; {{ $airlines->count() }} maskapai ASEAN tercatat
-        @if($lastSyncedAt) &middot; sinkron AirLabs {{ $lastSyncedAt->diffForHumans() }}@endif
-        &middot; status dicek <span data-realtime-stamp>{{ now('Asia/Jakarta')->format('H:i') }}</span></p>
+    <p class="text-slate-600 mt-1">{{ $airport->municipality }}, {{ $airport->iso_country }} &middot; {{ __('messages.airport_board_airlines_count', ['count' => $airlines->count()]) }}
+        @if($lastSyncedAt) &middot; {{ __('messages.airport_board_synced', ['time' => $lastSyncedAt->diffForHumans()]) }}@endif
+        &middot; {{ __('messages.airport_board_checked') }} <span data-realtime-stamp>{{ now('Asia/Jakarta')->format('H:i') }}</span></p>
 </div>
 
 <div class="flex flex-wrap gap-3 mb-10">
@@ -19,17 +19,16 @@
             <span class="font-semibold text-slate-700 text-sm">{{ $airline->name }}</span>
         </a>
     @empty
-        <p class="text-slate-500">Belum ada data penerbangan untuk bandara ini.</p>
+        <p class="text-slate-500">{{ __('messages.airport_board_empty_airlines') }}</p>
     @endforelse
 </div>
 
 <div class="grid lg:grid-cols-2 gap-8">
-    @foreach(['Keberangkatan' => $departures, 'Kedatangan' => $arrivals] as $title => $list)
+    @foreach([__('messages.airport_board_departures') => [$departures, true], __('messages.airport_board_arrivals') => [$arrivals, false]] as $title => [$list, $isDeparture])
         <div>
             <h2 class="text-xl font-bold text-slate-700 mb-3">{{ $title }}</h2>
             <div class="space-y-3">
                 @forelse($list as $flight)
-                    @php $isDeparture = $title === 'Keberangkatan'; @endphp
                     <a href="{{ route('flights.show', $flight->id) }}" data-flight-id="{{ $flight->id }}" class="block bg-white/80 rounded-2xl border-2 border-white p-4 hover:shadow-lg transition">
                         <div class="flex justify-between items-center gap-3">
                             <div>
@@ -44,7 +43,7 @@
                         </div>
                     </a>
                 @empty
-                    <p class="text-slate-500 text-sm">Tidak ada data dalam 24 jam ke depan.</p>
+                    <p class="text-slate-500 text-sm">{{ __('messages.airport_board_empty_24h') }}</p>
                 @endforelse
             </div>
         </div>

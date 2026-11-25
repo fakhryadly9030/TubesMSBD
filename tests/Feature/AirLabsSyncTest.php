@@ -6,6 +6,7 @@ use App\Exceptions\AirLabsException;
 use App\Models\Flight;
 use App\Models\Log\ApiRequestLog;
 use App\Models\Log\FlightStatusLog;
+use App\Models\User;
 use App\Services\FlightSyncService;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
@@ -153,9 +154,10 @@ class AirLabsSyncTest extends TestCase
         Http::fake(['airlabs.co/*' => Http::response(['response' => $this->rows()])]);
 
         $date = now()->addHours(5)->setTimezone('Asia/Jakarta')->toDateString();
+        $user = User::factory()->create();
 
-        $this->get(route('flights.index', ['from' => 'CGK', 'date' => $date]))->assertOk();
-        $this->get(route('flights.index', ['from' => 'CGK', 'date' => $date]))->assertOk()->assertSee('GA410');
+        $this->actingAs($user)->get(route('flights.index', ['from' => 'CGK', 'date' => $date]))->assertOk();
+        $this->actingAs($user)->get(route('flights.index', ['from' => 'CGK', 'date' => $date]))->assertOk()->assertSee('GA410');
 
         Http::assertSentCount(1);
     }
@@ -165,7 +167,7 @@ class AirLabsSyncTest extends TestCase
         Http::fake(['airlabs.co/*' => Http::response(['response' => $this->rows()])]);
 
         $this->artisan('airlabs:sync', ['airports' => ['CGK']])->assertSuccessful();
-        $this->get(route('flights.index', ['from' => 'CGK']))->assertOk();
+        $this->actingAs(User::factory()->create())->get(route('flights.index', ['from' => 'CGK']))->assertOk();
 
         Http::assertSentCount(1);
     }
@@ -176,7 +178,8 @@ class AirLabsSyncTest extends TestCase
         app(FlightSyncService::class)->syncAirport('CGK');
         $flight = Flight::query()->where('flight_iata', 'GA410')->where('source', 'airlabs')->sole();
 
-        $this->getJson(route('flights.status', ['ids' => $flight->id]))
+        $this->actingAs(User::factory()->create())
+            ->getJson(route('flights.status', ['ids' => $flight->id]))
             ->assertOk()
             ->assertJsonPath('data.0.id', $flight->id)
             ->assertJsonPath('data.0.status', 'active')

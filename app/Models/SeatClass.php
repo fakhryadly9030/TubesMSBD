@@ -31,4 +31,20 @@ class SeatClass extends Model
     {
         $query->orderBy('sort_order');
     }
+
+    public function localizedLabel(): string
+    {
+        $key = 'messages.seat_class_'.$this->code.'_label';
+        $translated = __($key);
+
+        return $translated !== $key ? $translated : $this->label;
+    }
+
+    public function localizedPerk(): string
+    {
+        $key = 'messages.seat_class_'.$this->code.'_perk';
+        $translated = __($key);
+
+        return $translated !== $key ? $translated : $this->perk;
+    }
 }

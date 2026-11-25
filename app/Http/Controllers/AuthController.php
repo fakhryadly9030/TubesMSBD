@@ -22,7 +22,7 @@ class AuthController extends Controller
         ]);
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
-            return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+            return back()->withErrors(['email' => __('messages.auth_invalid_credentials')])->onlyInput('email');
         }
 
         $request->session()->regenerate();
@@ -49,7 +49,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('flights.index')->with('success', 'Akun berhasil dibuat. Selamat datang!');
+        return redirect()->route('flights.index')->with('success', __('messages.auth_registered_welcome'));
     }
 
     public function logout(Request $request): RedirectResponse

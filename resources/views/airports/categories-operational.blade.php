@@ -53,7 +53,7 @@
                             <span class="text-xs font-semibold px-3 py-1 
                                 @if(isset($airport['scheduled_service']) && strtolower($airport['scheduled_service']) == 'yes') bg-emerald-100 text-emerald-700 
                                 @else bg-amber-100 text-amber-700 @endif rounded-full uppercase tracking-wider">
-                                Scheduled Service: {{ strtolower($airport['scheduled_service'] ?? '') === 'yes' ? __('messages.cat_scheduled_yes') : (strtolower($airport['scheduled_service'] ?? '') === 'no' ? __('messages.cat_scheduled_no') : ($airport['scheduled_service'] ?? __('messages.cat_scheduled_unknown'))) }}
+                                {{ __('messages.cat_scheduled_status') }} {{ strtolower($airport['scheduled_service'] ?? '') === 'yes' ? __('messages.cat_scheduled_yes') : (strtolower($airport['scheduled_service'] ?? '') === 'no' ? __('messages.cat_scheduled_no') : ($airport['scheduled_service'] ?? __('messages.cat_scheduled_unknown'))) }}
                             </span>
                             <span class="text-xs font-mono font-bold text-slate-500">
                                 {{ $airport['ident'] ?? '-' }}

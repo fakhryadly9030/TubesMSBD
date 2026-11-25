@@ -94,7 +94,7 @@ class FlightSchedule extends Model
     {
         $minutes = max(0, (int) $this->duration_minutes);
 
-        return intdiv($minutes, 60).'j '.str_pad((string) ($minutes % 60), 2, '0', STR_PAD_LEFT).'m';
+        return intdiv($minutes, 60).__('messages.unit_hour_short').' '.str_pad((string) ($minutes % 60), 2, '0', STR_PAD_LEFT).'m';
     }
 
     public function isRealtime(): bool
@@ -115,9 +115,12 @@ class FlightSchedule extends Model
 
     public function statusLabel(): string
     {
-        $label = self::STATUS_LABELS[$this->statusKey()];
+        $statusKey = $this->statusKey();
+        $msgKey = 'messages.flight_status_'.$statusKey;
+        $translated = __($msgKey);
+        $label = $translated !== $msgKey ? $translated : self::STATUS_LABELS[$statusKey];
 
-        return $this->statusKey() === 'delayed' ? $label.' '.$this->delay_minutes.' mnt' : $label;
+        return $statusKey === 'delayed' ? $label.' '.$this->delay_minutes.' '.__('messages.unit_min_short') : $label;
     }
 
     /**

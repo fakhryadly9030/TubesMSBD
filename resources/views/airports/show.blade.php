@@ -105,7 +105,7 @@
                         <span><span property="icaoCode">{{ $airport['ident'] ?? '-' }}</span> / <span property="iataCode">{{ $airport['iata_code'] ?? '-' }}</span></span>
                     </p>
                     @if(! empty($airport['iata_code']))
-                        <a href="{{ route('airports.airlines', $airport['iata_code']) }}" class="inline-block mt-2 text-xs font-semibold text-[#7FA8D6] hover:underline">Papan penerbangan &amp; maskapai &rarr;</a>
+                        <a href="{{ route('airports.airlines', $airport['iata_code']) }}" class="inline-block mt-2 text-xs font-semibold text-[#7FA8D6] hover:underline">{{ __('messages.show_flight_board_link') }} &rarr;</a>
                     @endif
                 </div>
 
@@ -183,10 +183,10 @@
                         <img src="{{ $semantic['thumbnail'] }}" alt="{{ $airport['name'] ?? '' }}" class="rounded-xl mb-3 max-h-48 object-cover" loading="lazy">
                     @endif
                     @if(!empty($semantic['operator']))
-                        <p class="text-sm text-slate-700"><span class="font-semibold">Operator:</span> {{ $semantic['operator'] }}</p>
+                        <p class="text-sm text-slate-700"><span class="font-semibold">{{ __('messages.show_dbpedia_operator') }}</span> {{ $semantic['operator'] }}</p>
                     @endif
                     @if(!empty($semantic['opened']))
-                        <p class="text-sm text-slate-700"><span class="font-semibold">Opened:</span> {{ $semantic['opened'] }}</p>
+                        <p class="text-sm text-slate-700"><span class="font-semibold">{{ __('messages.show_dbpedia_opened') }}</span> {{ $semantic['opened'] }}</p>
                     @endif
                     @if(!empty($semantic['abstract']))
                         <p class="text-sm text-slate-600 mt-2" property="description">{{ \Illuminate\Support\Str::limit($semantic['abstract'], 700) }}</p>

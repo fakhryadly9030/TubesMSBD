@@ -105,4 +105,28 @@ class LanguageSwitcherTest extends TestCase
         $response->assertSee('ID');
         $response->assertSee('EN');
     }
+
+    /**
+     * Memastikan halaman login, register, dan navbar mendukung Bahasa Indonesia dan Inggris.
+     */
+    public function test_navbar_and_auth_pages_render_in_indonesian_and_english(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('Penerbangan')
+            ->assertSee('Maskapai')
+            ->assertSee('Masuk untuk memesan tiket dan melihat transaksi kamu.');
+
+        $this->withSession(['locale' => 'en'])->get('/login')
+            ->assertOk()
+            ->assertSee('Flights')
+            ->assertSee('Airlines')
+            ->assertSee('Sign in to book tickets and view your transactions.')
+            ->assertSee('Remember me');
+
+        $this->withSession(['locale' => 'en'])->get('/register')
+            ->assertOk()
+            ->assertSee('Create Account')
+            ->assertSee('Already have an account?');
+    }
 }

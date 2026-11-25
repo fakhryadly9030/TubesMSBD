@@ -1,13 +1,13 @@
 @extends('layouts.admin')
-@section('title', 'Pengguna')
-@section('heading', 'Pengguna')
-@section('subheading', 'Akun terdaftar dan rekonsiliasi saldo (view v_ringkasan_dompet).')
+@section('title', __('messages.admin_users_title'))
+@section('heading', __('messages.admin_users_title'))
+@section('subheading', __('messages.admin_users_sub'))
 
 @section('content')
 <div class="bg-white/80 backdrop-blur-md rounded-2xl border-2 border-white shadow-md overflow-x-auto">
     <table class="w-full text-sm">
         <thead class="bg-[#A8C6E7]/20 text-slate-600 text-left">
-            <tr><th class="px-6 py-3 font-semibold">Nama</th><th class="px-6 py-3 font-semibold">Email</th><th class="px-6 py-3 font-semibold">Peran</th><th class="px-6 py-3 font-semibold">Saldo</th><th class="px-6 py-3 font-semibold">Isi / Bayar / Refund</th><th class="px-6 py-3 font-semibold">Rekonsiliasi</th><th class="px-6 py-3 font-semibold">Terdaftar</th></tr>
+            <tr><th class="px-6 py-3 font-semibold">{{ __('messages.admin_users_col_name') }}</th><th class="px-6 py-3 font-semibold">{{ __('messages.admin_users_col_email') }}</th><th class="px-6 py-3 font-semibold">{{ __('messages.admin_users_col_role') }}</th><th class="px-6 py-3 font-semibold">{{ __('messages.admin_users_col_balance') }}</th><th class="px-6 py-3 font-semibold">{{ __('messages.admin_users_col_summary') }}</th><th class="px-6 py-3 font-semibold">{{ __('messages.admin_users_col_reconcile') }}</th><th class="px-6 py-3 font-semibold">{{ __('messages.admin_users_col_registered') }}</th></tr>
         </thead>
         <tbody class="divide-y divide-[#A8C6E7]/30">
             @forelse($users as $user)
@@ -22,13 +22,13 @@
                     </td>
                     <td class="px-6 py-3">
                         @if($wallet)
-                            <span class="text-xs font-bold {{ $wallet->saldo_cocok ? 'text-emerald-600' : 'text-rose-600' }}">{{ $wallet->saldo_cocok ? 'Cocok' : 'Selisih' }}</span>
+                            <span class="text-xs font-bold {{ $wallet->saldo_cocok ? 'text-emerald-600' : 'text-rose-600' }}">{{ $wallet->saldo_cocok ? __('messages.admin_users_match') : __('messages.admin_users_mismatch') }}</span>
                         @endif
                     </td>
                     <td class="px-6 py-3 text-slate-500">{{ $user->created_at?->format('d M Y') }}</td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="px-6 py-8 text-center text-slate-500">Belum ada pengguna.</td></tr>
+                <tr><td colspan="7" class="px-6 py-8 text-center text-slate-500">{{ __('messages.admin_users_empty') }}</td></tr>
             @endforelse
         </tbody>
     </table>

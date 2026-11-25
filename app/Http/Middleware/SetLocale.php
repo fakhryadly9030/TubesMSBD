@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -13,7 +15,7 @@ class SetLocale
     /**
      * Menangani bahasa aplikasi berdasarkan session atau query parameter 'lang'.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -26,11 +28,13 @@ class SetLocale
         // 2. Baca dari session, fallback ke default config aplikasi ('id')
         $locale = Session::get('locale', config('app.locale', 'id'));
 
-        if (!in_array($locale, ['id', 'en'], true)) {
+        if (! in_array($locale, ['id', 'en'], true)) {
             $locale = 'id';
         }
 
         App::setLocale($locale);
+        Carbon::setLocale($locale);
+        CarbonImmutable::setLocale($locale);
 
         return $next($request);
     }

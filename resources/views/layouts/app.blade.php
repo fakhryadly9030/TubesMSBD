@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'AeroFind')</title>
-    @include('layouts.og', ['ogTitle' => trim($__env->yieldContent('title', 'AeroFind')), 'ogDescription' => 'AeroSearch ASEAN: bandara, maskapai, jadwal, dan tiket penerbangan.'])
+    @include('layouts.og', ['ogTitle' => trim($__env->yieldContent('title', 'AeroFind')), 'ogDescription' => __('messages.og_app_desc')])
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/icon.svg') }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>

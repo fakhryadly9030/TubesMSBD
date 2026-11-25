@@ -61,7 +61,10 @@ class WalletTopup extends Model
 
     public function statusLabel(): string
     {
-        return self::STATUS_LABELS[$this->status] ?? $this->status;
+        $key = 'messages.topup_status_'.$this->status;
+        $translated = __($key);
+
+        return $translated !== $key ? $translated : (self::STATUS_LABELS[$this->status] ?? $this->status);
     }
 
     /**

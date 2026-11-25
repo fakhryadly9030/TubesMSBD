@@ -70,7 +70,7 @@ class AdminController extends Controller
         $airline->update(['is_active' => ! $airline->is_active]);
         $this->activity->log('admin.airline.toggled', $airline, ['is_active' => $airline->is_active]);
 
-        return back()->with('success', "{$airline->name} ".($airline->is_active ? 'diaktifkan.' : 'dinonaktifkan.'));
+        return back()->with('success', __($airline->is_active ? 'messages.admin_airline_activated' : 'messages.admin_airline_deactivated', ['name' => $airline->name]));
     }
 
     public function updatePriceFactor(Request $request, Airline $airline): RedirectResponse
@@ -79,7 +79,10 @@ class AdminController extends Controller
         $airline->update(['price_factor' => round((float) $data['price_factor'], 2)]);
         $this->activity->log('admin.airline.price_factor', $airline, ['price_factor' => $airline->price_factor]);
 
-        return back()->with('success', "Faktor harga {$airline->name} menjadi ".number_format($airline->price_factor, 2, ',', '.').'.');
+        return back()->with('success', __('messages.admin_airline_factor_updated', [
+            'name' => $airline->name,
+            'factor' => number_format($airline->price_factor, 2, ',', '.'),
+        ]));
     }
 
     public function flights(Request $request): View
@@ -119,9 +122,17 @@ class AdminController extends Controller
 
         $this->activity->log('airlabs.sync', null, $result + ['source' => 'admin']);
 
-        $total = $result['total'] !== null ? " dari {$result['total']}" : '';
+        $total = $result['total'] !== null ? __('messages.admin_sync_total_of', ['total' => $result['total']]) : '';
 
-        return back()->with('success', "Sinkron {$result['airport']} ({$result['pages']} halaman): {$result['fetched']}{$total} data diambil, {$result['saved']} disimpan, {$result['projected']} jadwal proyeksi dibuat, {$result['skipped']} dilewati.");
+        return back()->with('success', __('messages.admin_sync_flash', [
+            'airport' => $result['airport'],
+            'pages' => $result['pages'],
+            'fetched' => $result['fetched'],
+            'total' => $total,
+            'saved' => $result['saved'],
+            'projected' => $result['projected'],
+            'skipped' => $result['skipped'],
+        ]));
     }
 
     public function transactions(): View

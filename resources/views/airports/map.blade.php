@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Airport Map - AeroFind</title>
-    @include('layouts.og', ['ogTitle' => 'Airport Map - AeroFind', 'ogDescription' => 'Peta interaktif bandara ASEAN dengan OpenStreetMap, data dari SPARQL endpoint Fuseki.'])
+    <title>{{ __('messages.map_page_title') }}</title>
+    @include('layouts.og', ['ogTitle' => __('messages.map_page_title'), 'ogDescription' => __('messages.og_semantic_desc')])
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/icon.svg') }}">
 
     <!-- 1. Tambahkan CSS Leaflet -->
@@ -25,16 +25,16 @@
 </head>
 <body>
 
-    <h1>AeroFind Airport Map</h1>
-    <p>Discover airport locations across Southeast Asia.</p>
+    <h1>{{ __('messages.map_heading') }}</h1>
+    <p>{{ __('messages.map_sub') }}</p>
 
-    <h2>Nearest Airport Recommendations</h2>
+    <h2>{{ __('messages.map_nearest_heading') }}</h2>
 
     <select id="region-select">
-        <option value="">Select City/Municipality</option>
+        <option value="">{{ __('messages.map_select_city') }}</option>
     </select>
 
-    <button id="search-nearest">Find Nearest Airports</button>
+    <button id="search-nearest">{{ __('messages.map_btn_find_nearest') }}</button>
 
     <div id="recommendation-results"></div>
 
@@ -130,7 +130,7 @@
                 const regionId = regionSelect.value;
 
                 if (!regionId) {
-                    alert('Please select a city/municipality first.');
+                    alert(@json(__('messages.map_select_city_alert')));
                     return;
                 }
 
@@ -139,7 +139,7 @@
                     const result = await response.json();
 
                     if (!response.ok || result.status === 'error') {
-                        alert(result.message || 'Failed to load recommendation data.');
+                        alert(result.message || @json(__('messages.map_load_error')));
                         return;
                     }
 
@@ -147,7 +147,7 @@
                     container.replaceChildren();
 
                     const heading = document.createElement('h3');
-                    heading.textContent = `Nearest airports from ${result.region}`;
+                    heading.textContent = @json(__('messages.map_nearest_from', ['region' => ':region'])).replace(':region', result.region);
                     container.appendChild(heading);
 
                     result.recommendations.forEach((airport, index) => {

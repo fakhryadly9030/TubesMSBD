@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Region;
 use App\Services\AirportRecommendationService;
+use App\Services\Chatbot\FlightAssistant;
 use App\Services\ChatbotNlpService;
 use App\Services\FusekiService;
 use App\Services\IslandResolver;
@@ -18,15 +19,18 @@ class ChatbotController extends Controller
     protected AirportRecommendationService $recommendation;
     protected FusekiService $fuseki;
     protected ChatbotNlpService $nlp;
+    protected FlightAssistant $flightAssistant;
 
     public function __construct(
         AirportRecommendationService $recommendation,
         FusekiService $fuseki,
-        ChatbotNlpService $nlp
+        ChatbotNlpService $nlp,
+        FlightAssistant $flightAssistant
     ) {
         $this->recommendation = $recommendation;
         $this->fuseki = $fuseki;
         $this->nlp = $nlp;
+        $this->flightAssistant = $flightAssistant;
     }
 
     /**
@@ -61,6 +65,22 @@ class ChatbotController extends Controller
         };
 
         try {
+
+            /*
+            |--------------------------------------------------------------------------
+            | 00. PENERBANGAN: rute, jadwal, harga termurah/termahal, transit, status
+            |     (kota dikenali dari Fuseki, jadwal & harga dari PostgreSQL)
+            |--------------------------------------------------------------------------
+            */
+            $flightAnswer = $this->flightAssistant->handle(
+                $message,
+                $isEn,
+                $request->user(),
+                $request->hasSession() ? $request->session() : null
+            );
+            if ($flightAnswer !== null) {
+                return response()->json($flightAnswer);
+            }
 
             /*
             |--------------------------------------------------------------------------
@@ -204,8 +224,8 @@ class ChatbotController extends Controller
             ])) {
                 return response()->json([
                     'reply' => $isEn
-                        ? 'Hello! I am AeroBot, virtual assistant of AeroFind. I can help you search for airport profiles, airport lists, location information, and nearby airport recommendations based on cities or municipalities in Southeast Asia. How may I assist you today?'
-                        : 'Halo! Saya AeroBot, asisten virtual AeroFind. Saya dapat membantu kamu mencari profil bandara, daftar bandara, informasi lokasi, dan rekomendasi bandara terdekat berdasarkan kota atau kabupaten di Asia Tenggara. Ada yang ingin kamu tanyakan?'
+                        ? 'Hello! I am AeroBot, virtual assistant of AeroFind. I can help you search for airport profiles, airport lists, location information, nearby airports, and flight schedules, routes, and the cheapest or most expensive tickets in Southeast Asia. How may I assist you today?'
+                        : 'Halo! Saya AeroBot, asisten virtual AeroFind. Saya dapat membantu kamu mencari profil bandara, daftar bandara, informasi lokasi, bandara terdekat, serta jadwal, rute, dan tiket termurah atau termahal di Asia Tenggara. Ada yang ingin kamu tanyakan?'
                 ]);
             }
 
@@ -233,8 +253,8 @@ class ChatbotController extends Controller
             */
             return response()->json([
                 'reply' => $isEn
-                    ? 'Sorry, I did not understand that question. You can try asking things like: "Provide Kualanamu Airport profile", "What airports are in Deli Serdang?", "What is the nearest airport to Medan?", or "How many airports in Indonesia?".'
-                    : 'Maaf, saya belum memahami pertanyaan tersebut. Kamu dapat mencoba bertanya seperti: "Berikan profil Bandara Kualanamu", "Bandara apa saja di Deli Serdang?", "Apa bandara terdekat dari Medan?", atau "Berapa jumlah bandara di Indonesia?".'
+                    ? 'Sorry, I did not understand that question. You can try asking things like: "Provide Kualanamu Airport profile", "What airports are in Deli Serdang?", "What is the nearest airport to Medan?", "Cheapest flight from Jakarta to Bali tomorrow", or "Status GA410".'
+                    : 'Maaf, saya belum memahami pertanyaan tersebut. Kamu dapat mencoba bertanya seperti: "Berikan profil Bandara Kualanamu", "Bandara apa saja di Deli Serdang?", "Apa bandara terdekat dari Medan?", "Tiket termurah Jakarta ke Bali besok", atau "Status GA410".'
             ]);
 
         } catch (\Throwable $e) {
@@ -646,10 +666,10 @@ class ChatbotController extends Controller
         try {
             $result = $this->fuseki->select($query);
             $bindings = $result['results']['bindings'] ?? [];
-            
+
             $bindings = collect($bindings)->unique(function ($item) {
-                return ($item['iataCode']['value'] ?? '') !== '-' && !empty($item['iataCode']['value']) 
-                    ? $item['iataCode']['value'] 
+                return ($item['iataCode']['value'] ?? '') !== '-' && !empty($item['iataCode']['value'])
+                    ? $item['iataCode']['value']
                     : ($item['name']['value'] ?? '');
             })->values()->all();
 
@@ -788,7 +808,7 @@ class ChatbotController extends Controller
     {
         $isEn = app()->getLocale() === 'en';
         $normalized = $this->nlp->normalize($message);
-        
+
         $countryMap = [
             'indonesia'   => ['code' => 'ID', 'name' => 'Indonesia', 'name_en' => 'Indonesia'],
             'malaysia'    => ['code' => 'MY', 'name' => 'Malaysia', 'name_en' => 'Malaysia'],

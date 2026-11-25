@@ -8,7 +8,7 @@
 @endphp
 <div class="mb-8">
     <h1 class="text-3xl md:text-4xl font-bold text-[#7FA8D6]">Profil Saya</h1>
-    <p class="text-slate-600 mt-2">Kelola data akun dan saldo kamu.</p>
+    <p class="text-slate-600 mt-2">Kelola data akun kamu.</p>
 </div>
 
 <div class="grid lg:grid-cols-3 gap-6">
@@ -46,21 +46,26 @@
         </form>
     </div>
 
-    <aside class="{{ $cardClass }} h-fit space-y-4">
-        <h2 class="text-xl font-bold text-slate-700">Saldo</h2>
-        <p class="text-3xl font-bold text-[#E0A93B]">{{ \App\Support\DummyData::rupiah($user->balance) }}</p>
-        <form method="POST" action="{{ route('profile.topup') }}" class="space-y-3">
-            @csrf
-            <label class="block text-sm font-semibold text-slate-700">Isi saldo (min. Rp 10.000)</label>
-            <input type="number" name="amount" min="10000" max="10000000" step="1000" value="{{ old('amount', 100000) }}" required class="{{ $inputClass }}">
-            <div class="flex flex-wrap gap-2 text-xs">
-                @foreach([100000, 500000, 1000000] as $preset)
-                    <button type="button" onclick="this.closest('form').amount.value = {{ $preset }}" class="bg-[#A8C6E7]/30 text-[#7FA8D6] font-bold px-3 py-1 rounded-full hover:bg-[#A8C6E7]/50">{{ \App\Support\DummyData::rupiah($preset) }}</button>
-                @endforeach
-            </div>
-            <button class="w-full bg-[#E0A93B] hover:bg-[#cf9a2f] text-white font-bold py-2.5 rounded-full shadow-md transition">Isi saldo</button>
-            <p class="text-xs text-slate-500">Simulasi: saldo langsung bertambah tanpa pembayaran nyata.</p>
-        </form>
+    <aside class="space-y-6">
+        <div class="{{ $cardClass }} space-y-4">
+            <h2 class="text-xl font-bold text-slate-700">Saldo</h2>
+            <p class="text-3xl font-bold text-[#E0A93B]">{{ \App\Support\Format::rupiah($user->balance) }}</p>
+            <a href="{{ route('wallet.index') }}" class="block text-center w-full bg-[#E0A93B] hover:bg-[#cf9a2f] text-white font-bold py-2.5 rounded-full shadow-md transition">Isi saldo &amp; lihat mutasi</a>
+            <p class="text-xs text-slate-500">Saldo hanya berubah lewat buku besar (top up, bayar tiket, refund).</p>
+        </div>
+
+        <div class="{{ $cardClass }} space-y-3">
+            <h2 class="text-xl font-bold text-slate-700">Pesanan terakhir</h2>
+            @forelse($recentBookings as $booking)
+                <a href="{{ route($booking->isPaid() ? 'booking.success' : 'booking.payment', $booking->booking_code) }}" class="block text-sm hover:bg-[#A8C6E7]/20 rounded-xl p-2 -mx-2">
+                    <p class="font-semibold text-slate-700">{{ $booking->schedule->dep_iata }} &rarr; {{ $booking->schedule->arr_iata }} &middot; {{ $booking->booking_code }}</p>
+                    <p class="text-xs text-slate-500">{{ $booking->schedule->departureLocal()->translatedFormat('d M Y, H:i') }} &middot; {{ $booking->statusLabel() }}</p>
+                </a>
+            @empty
+                <p class="text-sm text-slate-500">Belum ada pesanan.</p>
+            @endforelse
+            <a href="{{ route('booking.index') }}" class="text-sm font-semibold text-[#7FA8D6] hover:underline">Semua pesanan &rarr;</a>
+        </div>
     </aside>
 </div>
 @endsection

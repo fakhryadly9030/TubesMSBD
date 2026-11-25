@@ -2,36 +2,86 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\DummyData;
+use App\Models\Airline;
+use App\Models\Airport;
+use App\Models\Country;
+use App\Models\Views\FlightSchedule;
+use App\Services\FlightSyncService;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class AirlineController extends Controller
 {
-    public function index()
-    {
-        return view('airlines.index', ['airlines' => DummyData::airlines()]);
-    }
+    public function __construct(private FlightSyncService $sync) {}
 
-    public function show(string $code)
+    public function index(Request $request): View
     {
-        $airline = DummyData::airlines()->get(strtoupper($code)) ?? abort(404);
+        $country = strtoupper((string) $request->query('negara'));
 
-        return view('airlines.show', [
-            'airline' => $airline,
-            'airports' => DummyData::airports()->only($airline['hubs']),
-            'flights' => DummyData::flights()->filter(fn ($f) => $f['airline']['code'] === $airline['code'])->values(),
+        $airlines = Airline::query()
+            ->active()
+            ->with('country')
+            ->withCount(['flights as upcoming_flights_count' => fn ($query) => $query->where('departure_at', '>', now())])
+            ->when($country !== '', fn ($query) => $query->where('country_code', $country))
+            ->orderByDesc('upcoming_flights_count')
+            ->orderBy('name')
+            ->get();
+
+        return view('airlines.index', [
+            'airlines' => $airlines,
+            'countries' => Country::query()->withCount(['airlines' => fn ($query) => $query->active()])->orderBy('name')->get(),
+            'country' => $country,
         ]);
     }
 
-    /** Daftar maskapai yang beroperasi di satu bandara. */
-    public function byAirport(string $iata)
+    public function show(string $code): View
     {
-        $airport = DummyData::airports()->get(strtoupper($iata)) ?? abort(404);
+        $airline = Airline::query()->with('country')->where('iata_code', strtoupper($code))->firstOrFail();
+
+        return view('airlines.show', [
+            'airline' => $airline,
+            'airports' => Airport::query()
+                ->whereIn('airport_id', $airline->flights()->select('departure_airport_id'))
+                ->orderBy('municipality')
+                ->get(),
+            'flights' => FlightSchedule::query()
+                ->where('airline_id', $airline->id)
+                ->where('departure_at', '>', now())
+                ->orderBy('departure_at')
+                ->limit(20)
+                ->get(),
+        ]);
+    }
+
+    /** Papan keberangkatan & kedatangan sebuah bandara (diperbarui dari AirLabs bila basi). */
+    public function byAirport(string $iata): View
+    {
+        $airport = Airport::query()->where('iata_code', strtoupper($iata))->firstOrFail();
+        $this->sync->refreshIfStale($airport->iata_code);
+
+        $window = [now()->subHours(3), now()->addHours(24)];
+
+        $departures = FlightSchedule::query()
+            ->where('departure_airport_id', $airport->airport_id)
+            ->whereBetween('departure_at', $window)
+            ->orderBy('departure_at')
+            ->get();
+
+        $arrivals = FlightSchedule::query()
+            ->where('arrival_airport_id', $airport->airport_id)
+            ->whereBetween('arrival_at', $window)
+            ->orderBy('arrival_at')
+            ->get();
 
         return view('airlines.by-airport', [
             'airport' => $airport,
-            'airlines' => DummyData::airlinesAt($airport['iata']),
-            'departures' => DummyData::flights()->where('from', $airport['iata'])->values(),
-            'arrivals' => DummyData::flights()->where('to', $airport['iata'])->values(),
+            'airlines' => Airline::query()
+                ->whereIn('id', $departures->pluck('airline_id')->merge($arrivals->pluck('airline_id'))->unique())
+                ->orderBy('name')
+                ->get(),
+            'departures' => $departures,
+            'arrivals' => $arrivals,
+            'lastSyncedAt' => $this->sync->lastSyncedAt($airport->iata_code),
         ]);
     }
 }

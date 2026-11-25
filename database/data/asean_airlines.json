@@ -1,0 +1,478 @@
+[
+  {
+    "name": "Airfast Indonesia",
+    "iata": "FS",
+    "icao": "AFE",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/FS.png"
+  },
+  {
+    "name": "Batik Air",
+    "iata": "ID",
+    "icao": "BTK",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/ID.png"
+  },
+  {
+    "name": "BBN Airlines Indonesia",
+    "iata": "0B",
+    "icao": "BBL",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/0B.png"
+  },
+  {
+    "name": "Cardig Air",
+    "iata": "7D",
+    "icao": "CAD",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/7D.png"
+  },
+  {
+    "name": "Citilink Indonesia",
+    "iata": "QG",
+    "icao": "CTV",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/QG.png"
+  },
+  {
+    "name": "Garuda",
+    "iata": "GA",
+    "icao": "GIA",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/GA.png"
+  },
+  {
+    "name": "Indonesia AirAsia",
+    "iata": "QZ",
+    "icao": "AWQ",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/QZ.png"
+  },
+  {
+    "name": "Lion Airlines",
+    "iata": "JT",
+    "icao": "LNI",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/JT.png"
+  },
+  {
+    "name": "My Indo Airlines",
+    "iata": "3Y",
+    "icao": "MYU",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/3Y.png"
+  },
+  {
+    "name": "Nam Air",
+    "iata": "IN",
+    "icao": "LKN",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/IN.png"
+  },
+  {
+    "name": "Pelita Air",
+    "iata": "IP",
+    "icao": "PAS",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/IP.png"
+  },
+  {
+    "name": "RIMBUN AIR",
+    "iata": "RI",
+    "icao": "OEY",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/RI.png"
+  },
+  {
+    "name": "Sriwijaya Air",
+    "iata": "SJ",
+    "icao": "SJY",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/SJ.png"
+  },
+  {
+    "name": "Super Air Jet",
+    "iata": "IU",
+    "icao": "SJV",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/IU.png"
+  },
+  {
+    "name": "TransNusa",
+    "iata": "8B",
+    "icao": "TNU",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/8B.png"
+  },
+  {
+    "name": "Tri-MG Intra Asia Airlines",
+    "iata": "GM",
+    "icao": "TMG",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/GM.png"
+  },
+  {
+    "name": "Trigana Air Service",
+    "iata": "IL",
+    "icao": "TGN",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/IL.png"
+  },
+  {
+    "name": "Wings Air",
+    "iata": "IW",
+    "icao": "WON",
+    "country_code": "ID",
+    "logo_url": "https://pics.avs.io/200/80/IW.png"
+  },
+  {
+    "name": "AirAsia X",
+    "iata": "D7",
+    "icao": "XAX",
+    "country_code": "MY",
+    "logo_url": "https://pics.avs.io/200/80/D7.png"
+  },
+  {
+    "name": "AirBorneo",
+    "iata": "MY",
+    "icao": "BNE",
+    "country_code": "MY",
+    "logo_url": "https://pics.avs.io/200/80/MY.png"
+  },
+  {
+    "name": "Air Asia",
+    "iata": "AK",
+    "icao": "AXM",
+    "country_code": "MY",
+    "logo_url": "https://pics.avs.io/200/80/AK.png"
+  },
+  {
+    "name": "Berjaya Air",
+    "iata": "J8",
+    "icao": "BVT",
+    "country_code": "MY",
+    "logo_url": "https://pics.avs.io/200/80/J8.png"
+  },
+  {
+    "name": "FlyFirefly",
+    "iata": "FY",
+    "icao": "FFM",
+    "country_code": "MY",
+    "logo_url": "https://pics.avs.io/200/80/FY.png"
+  },
+  {
+    "name": "Malaysia Airlines",
+    "iata": "MH",
+    "icao": "MAS",
+    "country_code": "MY",
+    "logo_url": "https://pics.avs.io/200/80/MH.png"
+  },
+  {
+    "name": "MJets Air",
+    "iata": "WW",
+    "icao": "KXP",
+    "country_code": "MY",
+    "logo_url": "https://pics.avs.io/200/80/WW.png"
+  },
+  {
+    "name": "Raya Airways",
+    "iata": "TH",
+    "icao": "RMY",
+    "country_code": "MY",
+    "logo_url": "https://pics.avs.io/200/80/TH.png"
+  },
+  {
+    "name": "World Cargo Airlines",
+    "iata": "3G",
+    "icao": "WCM",
+    "country_code": "MY",
+    "logo_url": "https://pics.avs.io/200/80/3G.png"
+  },
+  {
+    "name": "Scoot",
+    "iata": "TR",
+    "icao": "TGW",
+    "country_code": "SG",
+    "logo_url": "https://pics.avs.io/200/80/TR.png"
+  },
+  {
+    "name": "Singapore Airlines",
+    "iata": "SQ",
+    "icao": "SIA",
+    "country_code": "SG",
+    "logo_url": "https://pics.avs.io/200/80/SQ.png"
+  },
+  {
+    "name": "Bangkok Airways",
+    "iata": "PG",
+    "icao": "BKP",
+    "country_code": "TH",
+    "logo_url": "https://pics.avs.io/200/80/PG.png"
+  },
+  {
+    "name": "K-Mile Air",
+    "iata": "8K",
+    "icao": "KMI",
+    "country_code": "TH",
+    "logo_url": "https://pics.avs.io/200/80/8K.png"
+  },
+  {
+    "name": "Nok Air",
+    "iata": "DD",
+    "icao": "NOK",
+    "country_code": "TH",
+    "logo_url": "https://pics.avs.io/200/80/DD.png"
+  },
+  {
+    "name": "Pattaya Airways",
+    "iata": "VV",
+    "icao": "PTW",
+    "country_code": "TH",
+    "logo_url": "https://pics.avs.io/200/80/VV.png"
+  },
+  {
+    "name": "Thai AirAsia",
+    "iata": "FD",
+    "icao": "AIQ",
+    "country_code": "TH",
+    "logo_url": "https://pics.avs.io/200/80/FD.png"
+  },
+  {
+    "name": "Thai AirAsia X",
+    "iata": "XJ",
+    "icao": "TAX",
+    "country_code": "TH",
+    "logo_url": "https://pics.avs.io/200/80/XJ.png"
+  },
+  {
+    "name": "Thai Lion",
+    "iata": "SL",
+    "icao": "TLM",
+    "country_code": "TH",
+    "logo_url": "https://pics.avs.io/200/80/SL.png"
+  },
+  {
+    "name": "Thai Airways International",
+    "iata": "TG",
+    "icao": "THA",
+    "country_code": "TH",
+    "logo_url": "https://pics.avs.io/200/80/TG.png"
+  },
+  {
+    "name": "Thai Vietjet Air",
+    "iata": "VZ",
+    "icao": "TVJ",
+    "country_code": "TH",
+    "logo_url": "https://pics.avs.io/200/80/VZ.png"
+  },
+  {
+    "name": "Bamboo Airways",
+    "iata": "QH",
+    "icao": "BAV",
+    "country_code": "VN",
+    "logo_url": "https://pics.avs.io/200/80/QH.png"
+  },
+  {
+    "name": "Pacific Airlines",
+    "iata": "BL",
+    "icao": "PIC",
+    "country_code": "VN",
+    "logo_url": "https://pics.avs.io/200/80/BL.png"
+  },
+  {
+    "name": "Sun PhuQuoc Airways",
+    "iata": "9G",
+    "icao": "SPQ",
+    "country_code": "VN",
+    "logo_url": "https://pics.avs.io/200/80/9G.png"
+  },
+  {
+    "name": "Vasco",
+    "iata": "0V",
+    "icao": "VFC",
+    "country_code": "VN",
+    "logo_url": "https://pics.avs.io/200/80/0V.png"
+  },
+  {
+    "name": "Vietjet Air",
+    "iata": "VJ",
+    "icao": "VJC",
+    "country_code": "VN",
+    "logo_url": "https://pics.avs.io/200/80/VJ.png"
+  },
+  {
+    "name": "Vietnam Airlines",
+    "iata": "VN",
+    "icao": "HVN",
+    "country_code": "VN",
+    "logo_url": "https://pics.avs.io/200/80/VN.png"
+  },
+  {
+    "name": "Vietravel Airlines",
+    "iata": "VU",
+    "icao": "VAG",
+    "country_code": "VN",
+    "logo_url": "https://pics.avs.io/200/80/VU.png"
+  },
+  {
+    "name": "AirAsia Philippines",
+    "iata": "Z2",
+    "icao": "APG",
+    "country_code": "PH",
+    "logo_url": "https://pics.avs.io/200/80/Z2.png"
+  },
+  {
+    "name": "AirSWIFT",
+    "iata": "T6",
+    "icao": "ATX",
+    "country_code": "PH",
+    "logo_url": "https://pics.avs.io/200/80/T6.png"
+  },
+  {
+    "name": "Alphaland Aviation",
+    "iata": "0A",
+    "icao": "BIC",
+    "country_code": "PH",
+    "logo_url": "https://pics.avs.io/200/80/0A.png"
+  },
+  {
+    "name": "Cebgo",
+    "iata": "DG",
+    "icao": "SRQ",
+    "country_code": "PH",
+    "logo_url": "https://pics.avs.io/200/80/DG.png"
+  },
+  {
+    "name": "cebu pacific",
+    "iata": "5J",
+    "icao": "CEB",
+    "country_code": "PH",
+    "logo_url": "https://pics.avs.io/200/80/5J.png"
+  },
+  {
+    "name": "PAL Express",
+    "iata": "2P",
+    "icao": "GAP",
+    "country_code": "PH",
+    "logo_url": "https://pics.avs.io/200/80/2P.png"
+  },
+  {
+    "name": "Philippine Airlines",
+    "iata": "PR",
+    "icao": "PAL",
+    "country_code": "PH",
+    "logo_url": "https://pics.avs.io/200/80/PR.png"
+  },
+  {
+    "name": "SEAir",
+    "iata": "XO",
+    "icao": "SGD",
+    "country_code": "PH",
+    "logo_url": "https://pics.avs.io/200/80/XO.png"
+  },
+  {
+    "name": "Skyway Airlines",
+    "iata": "SR",
+    "icao": null,
+    "country_code": "PH",
+    "logo_url": "https://pics.avs.io/200/80/SR.png"
+  },
+  {
+    "name": "Sunlight Air",
+    "iata": "2R",
+    "icao": "RLB",
+    "country_code": "PH",
+    "logo_url": "https://pics.avs.io/200/80/2R.png"
+  },
+  {
+    "name": "Royal Brunei Airlines",
+    "iata": "BI",
+    "icao": "RBA",
+    "country_code": "BN",
+    "logo_url": "https://pics.avs.io/200/80/BI.png"
+  },
+  {
+    "name": "AirAsia Cambodia",
+    "iata": "KT",
+    "icao": "CAM",
+    "country_code": "KH",
+    "logo_url": "https://pics.avs.io/200/80/KT.png"
+  },
+  {
+    "name": "Air Cambodia",
+    "iata": "K6",
+    "icao": "KHV",
+    "country_code": "KH",
+    "logo_url": "https://pics.avs.io/200/80/K6.png"
+  },
+  {
+    "name": "Cambodia Airways",
+    "iata": "KR",
+    "icao": "KME",
+    "country_code": "KH",
+    "logo_url": "https://pics.avs.io/200/80/KR.png"
+  },
+  {
+    "name": "Sky Angkor Airlines",
+    "iata": "ZA",
+    "icao": "SWM",
+    "country_code": "KH",
+    "logo_url": "https://pics.avs.io/200/80/ZA.png"
+  },
+  {
+    "name": "LaneXang",
+    "iata": "5A",
+    "icao": "LXW",
+    "country_code": "LA",
+    "logo_url": "https://pics.avs.io/200/80/5A.png"
+  },
+  {
+    "name": "Lao Airlines",
+    "iata": "QV",
+    "icao": "LAO",
+    "country_code": "LA",
+    "logo_url": "https://pics.avs.io/200/80/QV.png"
+  },
+  {
+    "name": "Lao Skyway",
+    "iata": "LK",
+    "icao": "LLL",
+    "country_code": "LA",
+    "logo_url": "https://pics.avs.io/200/80/LK.png"
+  },
+  {
+    "name": "Mann Yadanarpon Airlines",
+    "iata": "7Y",
+    "icao": "MYP",
+    "country_code": "MM",
+    "logo_url": "https://pics.avs.io/200/80/7Y.png"
+  },
+  {
+    "name": "Myanmar Airways International",
+    "iata": "8M",
+    "icao": "MMA",
+    "country_code": "MM",
+    "logo_url": "https://pics.avs.io/200/80/8M.png"
+  },
+  {
+    "name": "Myanmar National Airlines",
+    "iata": "UB",
+    "icao": "UBA",
+    "country_code": "MM",
+    "logo_url": "https://pics.avs.io/200/80/UB.png"
+  },
+  {
+    "name": "Air Thanlwin",
+    "iata": "ST",
+    "icao": "RTL",
+    "country_code": "MM",
+    "logo_url": "https://pics.avs.io/200/80/ST.png"
+  },
+  {
+    "name": "AREO DILI",
+    "iata": "8G",
+    "icao": "DTL",
+    "country_code": "TL",
+    "logo_url": "https://pics.avs.io/200/80/8G.png"
+  }
+]

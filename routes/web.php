@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\FlightManagementController;
 use App\Http\Controllers\AirlineController;
 use App\Http\Controllers\AirportController;
 use App\Http\Controllers\AirportLiveController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\FlightController;
 use App\Http\Controllers\NavigationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\WalletController;
 use App\Services\FusekiService;
 use Illuminate\Support\Facades\Route;
 
@@ -131,7 +133,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 /*
 |--------------------------------------------------------------------------
-| Maskapai & jadwal penerbangan (publik)
+| Maskapai & jadwal penerbangan (publik, data dari PostgreSQL + AirLabs)
 |--------------------------------------------------------------------------
 */
 Route::get('/maskapai', [AirlineController::class, 'index'])->name('airlines.index');
@@ -141,16 +143,26 @@ Route::get('/bandara/{iata}/maskapai', [AirlineController::class, 'byAirport'])-
 Route::get('/penerbangan', [FlightController::class, 'index'])->name('flights.index');
 Route::get('/penerbangan/{id}', [FlightController::class, 'show'])->whereNumber('id')->name('flights.show');
 
+// Status penerbangan real-time (dipanggil berkala oleh browser)
+Route::get('/api/penerbangan/status', [FlightController::class, 'status'])
+    ->middleware('throttle:30,1')
+    ->name('flights.status');
+
 /*
 |--------------------------------------------------------------------------
-| Ticketing & transaksi (harus login)
+| Ticketing, dompet & transaksi (harus login)
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
-    Route::post('/profil/saldo', [ProfileController::class, 'topUp'])->name('profile.topup');
+
+    Route::get('/dompet', [WalletController::class, 'index'])->name('wallet.index');
+    Route::post('/dompet/isi-saldo', [WalletController::class, 'store'])->name('wallet.topup.store');
+    Route::get('/dompet/isi-saldo/{reference}', [WalletController::class, 'show'])->name('wallet.topup.show');
+    Route::post('/dompet/isi-saldo/{reference}/bayar', [WalletController::class, 'pay'])->name('wallet.topup.pay');
+    Route::post('/dompet/isi-saldo/{reference}/batal', [WalletController::class, 'cancel'])->name('wallet.topup.cancel');
 
     Route::get('/tiket/{id}/pesan', [BookingController::class, 'create'])->whereNumber('id')->name('booking.create');
     Route::post('/tiket/{id}/pesan', [BookingController::class, 'store'])->whereNumber('id')->name('booking.store');
@@ -170,7 +182,15 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::get('/maskapai', [AdminController::class, 'airlines'])->name('airlines');
+    Route::post('/maskapai/{airline}/status', [AdminController::class, 'toggleAirline'])->name('airlines.toggle');
+    Route::post('/maskapai/{airline}/faktor-harga', [AdminController::class, 'updatePriceFactor'])->name('airlines.price-factor');
     Route::get('/penerbangan', [AdminController::class, 'flights'])->name('flights');
+    Route::post('/penerbangan/sinkron', [AdminController::class, 'syncFlights'])->name('flights.sync');
+    Route::get('/penerbangan/tambah', [FlightManagementController::class, 'create'])->name('flights.create');
+    Route::post('/penerbangan', [FlightManagementController::class, 'store'])->name('flights.store');
+    Route::get('/penerbangan/{flight}/ubah', [FlightManagementController::class, 'edit'])->whereNumber('flight')->name('flights.edit');
+    Route::put('/penerbangan/{flight}', [FlightManagementController::class, 'update'])->whereNumber('flight')->name('flights.update');
+    Route::delete('/penerbangan/{flight}', [FlightManagementController::class, 'destroy'])->whereNumber('flight')->name('flights.destroy');
     Route::get('/transaksi', [AdminController::class, 'transactions'])->name('transactions');
     Route::get('/pengguna', [AdminController::class, 'users'])->name('users');
 });

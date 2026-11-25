@@ -104,6 +104,9 @@
                         </svg>
                         <span><span property="icaoCode">{{ $airport['ident'] ?? '-' }}</span> / <span property="iataCode">{{ $airport['iata_code'] ?? '-' }}</span></span>
                     </p>
+                    @if(! empty($airport['iata_code']))
+                        <a href="{{ route('airports.airlines', $airport['iata_code']) }}" class="inline-block mt-2 text-xs font-semibold text-[#7FA8D6] hover:underline">Papan penerbangan &amp; maskapai &rarr;</a>
+                    @endif
                 </div>
 
                 <!-- Koordinat (RDFa GeoCoordinates) -->

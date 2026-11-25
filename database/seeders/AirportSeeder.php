@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\AirportTimezone;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -48,9 +49,9 @@ class AirportSeeder extends Seeder
         }
 
         if (DB::table('airports')->exists()) {
-            throw new RuntimeException(
-                'Tabel airports sudah berisi data. Import dibatalkan.'
-            );
+            $this->command?->warn('Tabel airports sudah berisi data, import bandara dilewati.');
+
+            return;
         }
 
         $allowedTypes = [
@@ -96,6 +97,8 @@ class AirportSeeder extends Seeder
                 'type' => $type,
                 'municipality' => $airport['municipality'] ?? null,
                 'iso_country' => $airport['iso_country'] ?? null,
+                'iso_region' => $airport['iso_region'] ?? null,
+                'timezone' => AirportTimezone::resolve($airport['iso_country'] ?? null, $airport['iso_region'] ?? null),
                 'latitude_deg' => is_numeric($airport['latitude_deg'] ?? null)
                     ? $airport['latitude_deg'] : null,
                 'longitude_deg' => is_numeric($airport['longitude_deg'] ?? null)

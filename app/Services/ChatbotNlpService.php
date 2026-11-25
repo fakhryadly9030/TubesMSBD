@@ -731,6 +731,12 @@ class ChatbotNlpService
         return false;
     }
 
+    /** Bahasa jawaban mengikuti bahasa aplikasi yang sedang aktif (id/en). */
+    protected function isEnglish(): bool
+    {
+        return app()->getLocale() === 'en';
+    }
+
     /*
     |--------------------------------------------------------------------------
     | FORMATTER RESPON NATURAL, ON-POINT, TANPA EMOJI, MENGGUNAKAN "KAMU"

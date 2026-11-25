@@ -2,177 +2,155 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
-use App\Support\DummyData;
+use App\Exceptions\BusinessRuleException;
+use App\Models\Booking;
+use App\Models\SeatClass;
+use App\Models\Views\FlightSchedule;
+use App\Services\BookingService;
+use App\Services\TransactionExpiry;
+use App\Support\Format;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 /**
- * Alur tiket: isi data penumpang -> pembayaran -> e-ticket.
- * Sementara pesanan disimpan di session; nanti dipindah ke tabel bookings (PostgreSQL).
+ * Alur tiket: pilih kelas -> isi data penumpang (kursi ditahan 15 menit)
+ * -> bayar pakai saldo -> e-tiket. Semua tersimpan di PostgreSQL.
  */
 class BookingController extends Controller
 {
-    public function index()
+    public function __construct(
+        private BookingService $bookings,
+        private TransactionExpiry $expiry,
+    ) {}
+
+    public function index(Request $request): View
     {
+        $this->expiry->run();
+
         return view('booking.index', [
-            'bookings' => collect(session('bookings', []))->sortByDesc('created_at')->map(fn ($b) => $this->hydrate($b)),
+            'bookings' => $request->user()->bookings()
+                ->with(['schedule', 'seatClass'])
+                ->latest('id')
+                ->paginate(10),
         ]);
     }
 
-    public function create(Request $request, int $id)
+    public function create(Request $request, int $id): View|RedirectResponse
     {
-        $date = $request->query('date', now()->addDay()->toDateString());
-        $flight = DummyData::flight($id, $date) ?? abort(404);
-        $classes = DummyData::seatClasses();
-        $class = array_key_exists($request->query('class'), $classes) ? $request->query('class') : 'economy';
-        $qty = max(1, min(5, (int) $request->query('qty', 1)));
+        $flight = FlightSchedule::query()->findOrFail($id);
+
+        if (! $flight->bisa_dipesan) {
+            return redirect()->route('flights.show', $flight->id)
+                ->withErrors(['booking' => 'Penerbangan ini sudah tidak bisa dipesan.']);
+        }
+
+        $seatClass = SeatClass::query()->find($request->query('class')) ?? SeatClass::query()->ordered()->firstOrFail();
+        $qty = max(1, min(BookingService::MAX_PASSENGERS, (int) $request->query('qty', 1), $flight->seats_available));
+        $pricePerPax = (int) DB::scalar('SELECT fn_harga_tiket(?, ?)', [$flight->id, $seatClass->code]);
 
         return view('booking.create', [
             'flight' => $flight,
-            'date' => $date,
-            'class' => $class,
-            'classInfo' => $classes[$class],
+            'seatClass' => $seatClass,
             'qty' => $qty,
-            'total' => (int) round($flight['price'] * $classes[$class]['multiplier'] * $qty),
+            'pricePerPax' => $pricePerPax,
+            'total' => $pricePerPax * $qty,
         ]);
     }
 
     public function store(Request $request, int $id): RedirectResponse
     {
+        $flight = FlightSchedule::query()->findOrFail($id);
+
         $data = $request->validate([
-            'date' => ['required', 'date'],
-            'class' => ['required', 'in:economy,premium,business'],
-            'contact_email' => ['required', 'email'],
+            'class' => ['required', Rule::exists('seat_classes', 'code')],
+            'contact_email' => ['required', 'email', 'max:255'],
             'contact_phone' => ['required', 'string', 'max:20'],
-            'passengers' => ['required', 'array', 'min:1', 'max:5'],
+            'passengers' => ['required', 'array', 'min:1', 'max:'.BookingService::MAX_PASSENGERS],
             'passengers.*.name' => ['required', 'string', 'max:100'],
             'passengers.*.id_number' => ['required', 'string', 'max:30'],
         ]);
 
-        $flight = DummyData::flight($id, $data['date']) ?? abort(404);
-        $classes = DummyData::seatClasses();
-        $qty = count($data['passengers']);
-        $code = 'AF'.strtoupper(substr(md5(uniqid('', true)), 0, 6));
+        try {
+            $booking = $this->bookings->create(
+                $request->user(),
+                $flight->id,
+                $data['class'],
+                array_values($data['passengers']),
+                $data['contact_email'],
+                $data['contact_phone'],
+            );
+        } catch (BusinessRuleException $exception) {
+            return back()->withInput()->withErrors(['booking' => $exception->getMessage()]);
+        }
 
-        $bookings = session('bookings', []);
-        $bookings[$code] = [
-            'code' => $code,
-            'user_id' => $request->user()->id,
-            'flight_id' => $id,
-            'date' => $data['date'],
-            'class' => $data['class'],
-            'passengers' => array_values($data['passengers']),
-            'contact_email' => $data['contact_email'],
-            'contact_phone' => $data['contact_phone'],
-            'total' => (int) round($flight['price'] * $classes[$data['class']]['multiplier'] * $qty),
-            'status' => 'Menunggu Pembayaran',
-            'method' => null,
-            'created_at' => now()->toDateTimeString(),
-        ];
-        session(['bookings' => $bookings]);
-
-        return redirect()->route('booking.payment', $code);
+        return redirect()->route('booking.payment', $booking->booking_code)
+            ->with('success', 'Kursi ditahan sampai '.$booking->expires_at->setTimezone('Asia/Jakarta')->format('H:i').' WIB. Selesaikan pembayaran sebelum waktu habis.');
     }
 
-    public function payment(string $code)
+    public function payment(Request $request, string $code): View|RedirectResponse
     {
-        $booking = $this->find($code);
-        if ($booking['status'] === 'Lunas') {
-            return redirect()->route('booking.success', $code);
+        $this->expiry->run();
+        $booking = $this->findOwned($request, $code);
+
+        if ($booking->isPaid()) {
+            return redirect()->route('booking.success', $booking->booking_code);
         }
 
-        return view('booking.payment', ['booking' => $this->hydrate($booking)]);
+        if (! $booking->isPending()) {
+            return redirect()->route('booking.index')->withErrors(['booking' => "Pesanan {$booking->booking_code} berstatus {$booking->statusLabel()}."]);
+        }
+
+        return view('booking.payment', ['booking' => $booking->load(['schedule', 'seatClass', 'passengers'])]);
     }
 
-    /**
-     * Bayar pesanan dengan saldo pengguna. Saldo dikunci dan dipotong dalam satu transaksi
-     * agar tidak bisa terpotong dua kali atau menjadi negatif.
-     */
-    public function pay(string $code): RedirectResponse
+    public function pay(Request $request, string $code): RedirectResponse
     {
-        $booking = $this->find($code);
+        $booking = $this->findOwned($request, $code);
 
-        if ($booking['status'] !== 'Menunggu Pembayaran') {
-            return redirect()->route('booking.index')->with('success', "Pesanan {$code} sudah diproses.");
+        try {
+            $this->bookings->pay($request->user(), $booking);
+        } catch (BusinessRuleException $exception) {
+            return back()->withErrors(['balance' => $exception->getMessage()]);
         }
 
-        $isPaid = DB::transaction(function () use ($booking): bool {
-            $user = User::query()->whereKey(auth()->id())->lockForUpdate()->firstOrFail();
-
-            if ($user->balance < $booking['total']) {
-                return false;
-            }
-
-            $user->decrement('balance', $booking['total']);
-
-            return true;
-        });
-
-        if (! $isPaid) {
-            return back()->withErrors(['balance' => 'Saldo tidak cukup. Silakan isi saldo di halaman profil.']);
-        }
-
-        $bookings = session('bookings');
-        $bookings[$code]['status'] = 'Lunas';
-        $bookings[$code]['method'] = 'Saldo';
-        session(['bookings' => $bookings]);
-
-        return redirect()->route('booking.success', $booking['code']);
+        return redirect()->route('booking.success', $booking->booking_code)
+            ->with('success', 'Pembayaran berhasil. E-tiket sudah terbit.');
     }
 
-    public function success(string $code)
+    public function success(Request $request, string $code): View
     {
-        $booking = $this->find($code);
-        abort_unless($booking['status'] === 'Lunas', 404);
+        $booking = $this->findOwned($request, $code);
+        abort_unless($booking->isPaid(), 404);
 
-        return view('booking.success', ['booking' => $this->hydrate($booking)]);
+        return view('booking.success', [
+            'booking' => $booking->load(['schedule', 'seatClass', 'passengers', 'histories']),
+            'refundEstimate' => $booking->refundEstimate(),
+        ]);
     }
 
-    /**
-     * Batalkan pesanan. Pesanan yang sudah lunas dikembalikan ke saldo pengguna.
-     */
-    public function cancel(string $code): RedirectResponse
+    public function cancel(Request $request, string $code): RedirectResponse
     {
-        $booking = $this->find($code);
+        $booking = $this->findOwned($request, $code);
 
-        if ($booking['status'] === 'Dibatalkan') {
-            return redirect()->route('booking.index');
+        try {
+            $refund = $this->bookings->cancel($request->user(), $booking);
+        } catch (BusinessRuleException $exception) {
+            return back()->withErrors(['booking' => $exception->getMessage()]);
         }
-
-        $isRefunded = $booking['status'] === 'Lunas';
-
-        if ($isRefunded) {
-            DB::transaction(function () use ($booking): void {
-                User::query()->whereKey(auth()->id())->lockForUpdate()->increment('balance', $booking['total']);
-            });
-        }
-
-        $bookings = session('bookings');
-        $bookings[$code]['status'] = 'Dibatalkan';
-        session(['bookings' => $bookings]);
 
         return redirect()->route('booking.index')->with(
             'success',
-            $isRefunded ? "Pesanan {$code} dibatalkan, saldo dikembalikan." : "Pesanan {$code} dibatalkan."
+            $refund > 0
+                ? "Pesanan {$booking->booking_code} dibatalkan, ".Format::rupiah($refund).' dikembalikan ke saldo.'
+                : "Pesanan {$booking->booking_code} dibatalkan."
         );
     }
 
-    private function find(string $code): array
+    private function findOwned(Request $request, string $code): Booking
     {
-        $booking = session("bookings.{$code}") ?? abort(404);
-        abort_unless($booking['user_id'] === auth()->id(), 403);
-
-        return $booking;
-    }
-
-    private function hydrate(array $booking): array
-    {
-        $booking['flight'] = DummyData::flight($booking['flight_id'], $booking['date']);
-        $booking['class_label'] = DummyData::seatClasses()[$booking['class']]['label'];
-        $booking['airports'] = DummyData::airports();
-
-        return $booking;
+        return $request->user()->bookings()->where('booking_code', strtoupper($code))->firstOrFail();
     }
 }

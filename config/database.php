@@ -97,6 +97,28 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            'timezone' => env('DB_TIMEZONE', 'UTC'),
+        ],
+
+        /*
+        | Database kedua: log aktivitas, log/cache API AirLabs, dan riwayat status
+        | penerbangan. Dipisah dari database transaksi (pgsql) karena datanya
+        | append-only, volumenya besar, dan masa simpannya berbeda.
+        */
+        'pgsql_log' => [
+            'driver' => 'pgsql',
+            'url' => env('DB_LOG_URL'),
+            'host' => env('DB_LOG_HOST', env('DB_HOST', '127.0.0.1')),
+            'port' => env('DB_LOG_PORT', env('DB_PORT', '5432')),
+            'database' => env('DB_LOG_DATABASE', 'tubes_msbd_log'),
+            'username' => env('DB_LOG_USERNAME', env('DB_USERNAME', 'root')),
+            'password' => env('DB_LOG_PASSWORD', env('DB_PASSWORD', '')),
+            'charset' => env('DB_CHARSET', 'utf8'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public',
+            'sslmode' => env('DB_SSLMODE', 'prefer'),
+            'timezone' => env('DB_TIMEZONE', 'UTC'),
         ],
 
         'sqlsrv' => [

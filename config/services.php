@@ -2,18 +2,6 @@
 
 return [
 
-    /*
-    |--------------------------------------------------------------------------
-    | Third Party Services
-    |--------------------------------------------------------------------------
-    |
-    | This file is for storing the credentials for third party services such
-    | as Resend, Postmark, AWS, and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
-    |
-    */
-
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
@@ -44,6 +32,28 @@ return [
     'dataset' => env('FUSEKI_DATASET', 'airports'),
 
     'query_path' => env('FUSEKI_QUERY_PATH', '/query'),
+    ],
+
+    /*
+    | AirLabs (https://airlabs.co): jadwal penerbangan real-time.
+    | Paket gratis: ±1.000 request/bulan dan maksimal 50 baris per request,
+    | jadi hasil disimpan ke database dan API hanya dipanggil bila data sudah basi.
+    */
+    'airlabs' => [
+        'key' => env('AIRLABS_API_KEY'),
+        'base_url' => env('AIRLABS_BASE_URL', 'https://airlabs.co/api/v9'),
+        'timeout' => (int) env('AIRLABS_TIMEOUT', 15),
+        'verify_ssl' => (bool) env('AIRLABS_VERIFY_SSL', true),
+        'limit' => (int) env('AIRLABS_LIMIT', 50),
+        'pages' => (int) env('AIRLABS_PAGES', 2),
+        'monthly_limit' => (int) env('AIRLABS_MONTHLY_LIMIT', 900),
+        'refresh_minutes' => (int) env('AIRLABS_REFRESH_MINUTES', 30),
+        'projection_days' => (int) env('AIRLABS_PROJECTION_DAYS', 7),
+        'sync_cron' => env('AIRLABS_SYNC_CRON', '0 */12 * * *'),
+        'sync_airports' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('AIRLABS_SYNC_AIRPORTS', 'CGK,DPS,SIN,KUL'))
+        ))),
     ],
 
 ];

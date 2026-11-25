@@ -1,39 +1,43 @@
 @extends('layouts.admin')
 @section('title', 'Maskapai')
 @section('heading', 'Maskapai')
-@section('subheading', 'Kelola maskapai dan bandara yang dilayani.')
+@section('subheading', 'Maskapai ASEAN dari asean_airlines.json. Faktor harga dipakai fungsi fn_harga_tiket (full service lebih mahal dari LCC). Maskapai nonaktif tidak ikut disinkronkan dan tidak tampil di pencarian.')
 
 @section('content')
-<div class="flex justify-end mb-4">
-    <button type="button" class="bg-[#7FA8D6] hover:bg-[#6c96c6] text-white font-bold px-6 py-2.5 rounded-full shadow-md transition opacity-60 cursor-not-allowed" title="Aktif setelah database maskapai dibuat">+ Tambah maskapai</button>
-</div>
 <div class="bg-white/80 backdrop-blur-md rounded-2xl border-2 border-white shadow-md overflow-x-auto">
     <table class="w-full text-sm">
         <thead class="bg-[#A8C6E7]/20 text-slate-600 text-left">
-            <tr><th class="px-6 py-3 font-semibold">Maskapai</th><th class="px-6 py-3 font-semibold">Negara</th><th class="px-6 py-3 font-semibold">Bandara (hub)</th><th class="px-6 py-3 font-semibold text-right">Aksi</th></tr>
+            <tr><th class="px-6 py-3 font-semibold">Maskapai</th><th class="px-6 py-3 font-semibold">IATA / ICAO</th><th class="px-6 py-3 font-semibold">Negara</th><th class="px-6 py-3 font-semibold">Jadwal mendatang</th><th class="px-6 py-3 font-semibold">Faktor harga</th><th class="px-6 py-3 font-semibold text-right">Aksi</th></tr>
         </thead>
         <tbody class="divide-y divide-[#A8C6E7]/30">
-            @foreach($airlines as $a)
-                <tr class="hover:bg-[#FFF7D6]/60">
+            @foreach($airlines as $airline)
+                <tr class="hover:bg-[#FFF7D6]/60 {{ $airline->is_active ? '' : 'opacity-50' }}">
                     <td class="px-6 py-3">
                         <div class="flex items-center gap-3">
-                            <div class="h-9 w-9 rounded-lg flex items-center justify-center text-white font-bold text-xs" style="background: {{ $a['color'] }}">{{ $a['code'] }}</div>
-                            <span class="font-bold text-slate-700">{{ $a['name'] }}</span>
+                            <x-airline-logo :code="$airline->iata_code" :logo="$airline->logo_url" :name="$airline->name" size="h-9 w-14" />
+                            <span class="font-bold text-slate-700">{{ $airline->name }}</span>
                         </div>
                     </td>
-                    <td class="px-6 py-3">{{ $a['country'] }}</td>
+                    <td class="px-6 py-3">{{ $airline->iata_code }} / {{ $airline->icao_code ?? '-' }}</td>
+                    <td class="px-6 py-3">{{ $airline->country->name }}</td>
+                    <td class="px-6 py-3">{{ $airline->upcoming_flights_count }}</td>
                     <td class="px-6 py-3">
-                        @foreach($a['hubs'] as $h)<span class="text-xs font-bold px-2 py-1 rounded-full bg-[#A8C6E7]/30 text-[#7FA8D6] mr-1">{{ $h }}</span>@endforeach
+                        <form method="POST" action="{{ route('admin.airlines.price-factor', $airline->iata_code) }}" class="flex items-center gap-1">@csrf
+                            <input type="number" name="price_factor" step="0.05" min="0.5" max="3" value="{{ number_format($airline->price_factor, 2, '.', '') }}" aria-label="Faktor harga {{ $airline->name }}"
+                                   class="w-20 rounded-lg border-2 border-[#A8C6E7]/50 bg-white px-2 py-1 text-sm focus:outline-none focus:border-[#7FA8D6]">
+                            <button class="text-xs font-semibold text-[#7FA8D6] hover:underline">Simpan</button>
+                        </form>
                     </td>
                     <td class="px-6 py-3 text-right whitespace-nowrap">
-                        <a href="{{ route('airlines.show', $a['code']) }}" class="text-[#7FA8D6] font-semibold hover:underline">Lihat</a>
-                        <span class="text-slate-300 mx-1">|</span><span class="text-slate-400">Edit</span>
-                        <span class="text-slate-300 mx-1">|</span><span class="text-slate-400">Hapus</span>
+                        <a href="{{ route('airlines.show', $airline->iata_code) }}" class="text-[#7FA8D6] font-semibold hover:underline">Lihat</a>
+                        <span class="text-slate-300 mx-1">|</span>
+                        <form method="POST" action="{{ route('admin.airlines.toggle', $airline->iata_code) }}" class="inline">@csrf
+                            <button class="font-semibold hover:underline {{ $airline->is_active ? 'text-rose-500' : 'text-emerald-600' }}">{{ $airline->is_active ? 'Nonaktifkan' : 'Aktifkan' }}</button>
+                        </form>
                     </td>
                 </tr>
             @endforeach
         </tbody>
     </table>
 </div>
-<p class="text-xs text-slate-500 mt-4">Tambah/edit/hapus akan aktif setelah tabel maskapai dibuat.</p>
 @endsection

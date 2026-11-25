@@ -10,7 +10,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
-        
+
         @keyframes blink {
             0%, 85%, 100% { transform: scaleY(1); transform-origin: center; }
             90% { transform: scaleY(0.1); transform-origin: center; }
@@ -51,7 +51,7 @@
 
         <!-- Chat Container -->
         <div class="w-full bg-white/70 backdrop-blur-md rounded-3xl border-4 border-white shadow-xl flex flex-col flex-grow p-6 justify-between min-h-[450px]">
-            
+
             <!-- Daftar Pesan / Percakapan -->
             <div id="chat-container" class="space-y-4 overflow-y-auto pr-2 flex-grow max-h-[400px]">
                 <!-- Pesan sambutan awal bot -->
@@ -60,6 +60,12 @@
             <!-- Sugesti Cepat Pertanyaan -->
             <div class="flex flex-wrap gap-2 mt-3 pt-2 text-xs items-center">
                 <span class="text-slate-500 font-medium">{{ __('messages.chatbot_example_label') }}</span>
+                <button type="button" class="suggestion-chip bg-[#FFE08A]/70 hover:bg-[#FFE08A] border border-[#E0A93B]/60 text-slate-700 px-3 py-1 rounded-full transition-all duration-200 shadow-sm hover:scale-105 active:scale-95" data-prompt="{{ __('messages.chatbot_prompt_flight') }}">
+                    {{ __('messages.chatbot_chip_flight') }}
+                </button>
+                <button type="button" class="suggestion-chip bg-[#FFE08A]/70 hover:bg-[#FFE08A] border border-[#E0A93B]/60 text-slate-700 px-3 py-1 rounded-full transition-all duration-200 shadow-sm hover:scale-105 active:scale-95" data-prompt="{{ __('messages.chatbot_prompt_route') }}">
+                    {{ __('messages.chatbot_chip_route') }}
+                </button>
                 <button type="button" class="suggestion-chip bg-white/90 hover:bg-[#FFE08A] border border-[#A8C6E7]/70 text-slate-700 px-3 py-1 rounded-full transition-all duration-200 shadow-sm hover:scale-105 active:scale-95" data-prompt="{{ __('messages.chatbot_prompt_medan') }}">
                     {{ __('messages.chatbot_chip_medan') }}
                 </button>
@@ -77,16 +83,16 @@
             <!-- Form Input Pesan -->
             <form id="chat-form" class="mt-6 pt-4 border-t border-slate-200/60 flex gap-3">
                 @csrf
-                <input 
-                    type="text" 
+                <input
+                    type="text"
                     id="user-input"
-                    name="message" 
-                    placeholder="{{ __('messages.chatbot_input_placeholder') }}" 
+                    name="message"
+                    placeholder="{{ __('messages.chatbot_input_placeholder') }}"
                     class="flex-1 px-6 py-3.5 rounded-full border-2 border-white/80 bg-white/90 backdrop-blur-sm focus:outline-none focus:border-[#7FA8D6] focus:ring-4 focus:ring-[#A8C6E7]/50 text-sm shadow-inner transition-all duration-300"
                     autocomplete="off"
                     required
                 >
-                <button type="submit" 
+                <button type="submit"
                         class="bg-[#FFE08A] hover:bg-[#FFF2B2] text-slate-700 font-bold px-8 py-3.5 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 flex items-center gap-2">
                     <span>{{ __('messages.chatbot_btn_send') }}</span>
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -102,7 +108,7 @@
 
     <!-- Script Interaktif + Efek Mengetik (Typing Effect) -->
     <script>
-            
+
     document.addEventListener("DOMContentLoaded", function () {
 
         const chatContainer = document.getElementById('chat-container');
@@ -165,8 +171,99 @@
             </svg>
         `;
 
+        // Kartu penerbangan, tombol tautan, dan saran pertanyaan lanjutan dari chatbot.
+        // Semua teks dari server dipasang dengan textContent (aman dari HTML).
+        function renderExtras(column, extras) {
+            if (!extras) return;
+
+            const holder = document.createElement('div');
+            holder.className = 'mt-2 space-y-2 max-w-lg';
+
+            (extras.flights || []).forEach((flight) => {
+                const card = document.createElement('a');
+                card.href = flight.url;
+                card.className = 'flex items-center gap-3 bg-white rounded-2xl border border-[#A8C6E7]/70 p-3 hover:shadow-md hover:border-[#7FA8D6] transition text-sm';
+
+                if (flight.logo) {
+                    const logo = document.createElement('img');
+                    logo.src = flight.logo;
+                    logo.alt = '';
+                    logo.className = 'h-8 w-12 object-contain shrink-0';
+                    logo.onerror = () => logo.remove();
+                    card.appendChild(logo);
+                }
+
+                const body = document.createElement('div');
+                body.className = 'flex-1 min-w-0';
+                const title = document.createElement('p');
+                title.className = 'font-semibold text-slate-700 truncate';
+                title.textContent = flight.title;
+                const route = document.createElement('p');
+                route.className = 'text-slate-600';
+                route.textContent = flight.route;
+                const date = document.createElement('p');
+                date.className = 'text-xs text-slate-500';
+                date.textContent = flight.date;
+                body.append(title, route, date);
+
+                const side = document.createElement('div');
+                side.className = 'text-right shrink-0';
+                if (flight.tag) {
+                    const tag = document.createElement('span');
+                    tag.className = 'inline-block text-[10px] font-bold uppercase bg-[#FFE08A] text-slate-700 px-2 py-0.5 rounded-full mb-1';
+                    tag.textContent = flight.tag;
+                    side.appendChild(tag);
+                }
+                const price = document.createElement('p');
+                price.className = 'font-bold text-[#E0A93B]';
+                price.textContent = flight.price;
+                const action = document.createElement('p');
+                action.className = 'text-xs font-semibold text-[#7FA8D6]';
+                action.textContent = @json(app()->getLocale() === 'en' ? 'Book →' : 'Pesan →');
+                side.append(price, action);
+
+                card.append(body, side);
+                holder.appendChild(card);
+            });
+
+            if ((extras.links || []).length) {
+                const row = document.createElement('div');
+                row.className = 'flex flex-wrap gap-2';
+                extras.links.forEach((link) => {
+                    const button = document.createElement('a');
+                    button.href = link.url;
+                    button.className = 'bg-[#7FA8D6] hover:bg-[#6c96c6] text-white text-xs font-bold px-4 py-2 rounded-full transition';
+                    button.textContent = link.label;
+                    row.appendChild(button);
+                });
+                holder.appendChild(row);
+            }
+
+            if ((extras.suggestions || []).length) {
+                const row = document.createElement('div');
+                row.className = 'flex flex-wrap gap-2';
+                extras.suggestions.forEach((text) => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'bg-white/90 hover:bg-[#FFE08A] border border-[#A8C6E7]/70 text-slate-700 text-xs px-3 py-1 rounded-full transition';
+                    chip.textContent = text;
+                    chip.addEventListener('click', () => {
+                        userInput.value = text;
+                        chatForm.dispatchEvent(new Event('submit'));
+                    });
+                    row.appendChild(chip);
+                });
+                holder.appendChild(row);
+            }
+
+            if (holder.childElementCount) {
+                column.appendChild(holder);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+        }
+
         // Menampilkan pesan bot
-        function appendBotMessage(text) {
+        function appendBotMessage(text, extras = null) {
 
             const wrapper = document.createElement('div');
             wrapper.className = 'flex items-start gap-3';
@@ -174,6 +271,9 @@
             const avatar = document.createElement('div');
             avatar.className = 'shrink-0';
             avatar.innerHTML = aeroBotSvg;
+
+            const column = document.createElement('div');
+            column.className = 'min-w-0';
 
             const bubble = document.createElement('div');
             bubble.className =
@@ -186,7 +286,8 @@
             cursor.className = 'animate-pulse font-bold text-[#7FA8D6]';
 
             bubble.append(message, cursor);
-            wrapper.append(avatar, bubble);
+            column.appendChild(bubble);
+            wrapper.append(avatar, column);
 
             chatContainer.appendChild(wrapper);
 
@@ -203,10 +304,11 @@
 
                     chatContainer.scrollTop = chatContainer.scrollHeight;
 
-                    setTimeout(typeWriter, 15);
+                    setTimeout(typeWriter, text.length > 400 ? 4 : 15);
 
                 } else {
                     cursor.remove();
+                    renderExtras(column, extras);
                 }
             }
 
@@ -329,7 +431,7 @@
 
                 loadingMessage.remove();
 
-                appendBotMessage(data.reply);
+                appendBotMessage(data.reply, data);
 
             } catch (error) {
 

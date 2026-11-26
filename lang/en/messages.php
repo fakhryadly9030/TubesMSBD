@@ -32,7 +32,7 @@ return [
     // ------------------------------------------------------------------
     // Footer
     // ------------------------------------------------------------------
-    'footer_desc' => 'AeroFind — Southeast Asian airport search and information platform powered by Semantic Web.',
+    'footer_desc' => 'AeroFind — Southeast Asian airport search and information platform.',
     'footer_rights' => 'All rights reserved.',
 
     // ------------------------------------------------------------------
@@ -853,4 +853,13 @@ return [
     'attr_seats_total' => 'total seats',
     'attr_base_price' => 'base price',
     'attr_repeat_days' => 'repeat days',
+
+    'booking_refund_heading' => 'Cancel ticket & refund',
+    'booking_refund_time_left' => 'Departure in :time.',
+    'booking_refund_days_hours' => ':days days :hours hours',
+    'booking_refund_hours_minutes' => ':hours hours :minutes minutes',
+    'booking_refund_departed' => 'This flight has already departed.',
+    'booking_refund_to_wallet' => 'Refunds go to your AeroFind wallet balance.',
+    'booking_refund_too_late' => 'This ticket can no longer be cancelled because departure is less than 3 hours away.',
+    'booking_refund_airline_note' => 'If the airline cancels the flight, you get a 100% refund.',
 ];

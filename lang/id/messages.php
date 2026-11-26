@@ -32,7 +32,7 @@ return [
     // ------------------------------------------------------------------
     // Footer
     // ------------------------------------------------------------------
-    'footer_desc' => 'AeroFind — Platform pencarian dan informasi bandara se-Asia Tenggara berbasis Web Semantik.',
+    'footer_desc' => 'AeroFind — Platform pencarian dan informasi bandara se-Asia Tenggara.',
     'footer_rights' => 'Semua hak dilindungi undang-undang.',
 
     // ------------------------------------------------------------------
@@ -853,4 +853,13 @@ return [
     'attr_seats_total' => 'jumlah kursi',
     'attr_base_price' => 'harga dasar',
     'attr_repeat_days' => 'jumlah hari',
+
+    'booking_refund_heading' => 'Batalkan tiket & refund',
+    'booking_refund_time_left' => 'Keberangkatan :time lagi.',
+    'booking_refund_days_hours' => ':days hari :hours jam',
+    'booking_refund_hours_minutes' => ':hours jam :minutes menit',
+    'booking_refund_departed' => 'Penerbangan sudah berangkat.',
+    'booking_refund_to_wallet' => 'Refund masuk ke saldo dompet AeroFind.',
+    'booking_refund_too_late' => 'Tiket ini sudah tidak bisa dibatalkan karena keberangkatan kurang dari 3 jam lagi.',
+    'booking_refund_airline_note' => 'Jika penerbangan dibatalkan maskapai, refund 100%.',
 ];

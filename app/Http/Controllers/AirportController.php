@@ -189,13 +189,7 @@ class AirportController extends Controller
                             return true;
                         }
 
-                        foreach ($suggTerms as $term) {
-                            if ($isoCountry === $term || str_contains($isoCountry, $term)) {
-                                return true;
-                            }
-                        }
-
-                        return false;
+                        return $this->matchesCountry($isoCountry, mb_strtolower($airport['iso_region'] ?? ''), $suggTerms);
                     }));
                 }
             }
@@ -222,6 +216,12 @@ class AirportController extends Controller
         $keywords     = mb_strtolower($airport['keywords'] ?? '');
         $airportId    = mb_strtolower($airport['airport_id'] ?? '');
 
+        // Kata kunci = nama/kode negara persis (mis. "Malaysia", "MY"): hanya bandara negara itu.
+        // Tanpa ini "my" (kode Malaysia) ikut cocok dengan "myanmar".
+        if ($mappedTerms !== []) {
+            return $this->matchesCountry($isoCountry, $isoRegion, $mappedTerms);
+        }
+
         // Partial / substring match pada nama, kota, ident, IATA, ICAO, kata kunci, ID bandara
         if (
             str_contains($name, $searchLower)
@@ -237,14 +237,19 @@ class AirportController extends Controller
             return true;
         }
 
-        // Pencarian berdasarkan kode ISO atau alias negara
-        foreach ($mappedTerms as $term) {
-            if (
-                $isoCountry === $term
-                || str_contains($isoCountry, $term)
-                || str_starts_with($isoRegion, $term . '-')
-                || $isoRegion === $term
-            ) {
+        return false;
+    }
+
+    /**
+     * Cocokkan negara secara persis: nama negara di dataset sama persis, atau kode wilayah
+     * berawalan kode ISO (MY-xx). Tidak memakai substring agar "my" tidak cocok dengan "myanmar".
+     *
+     * @param  list<string>  $terms
+     */
+    private function matchesCountry(string $isoCountry, string $isoRegion, array $terms): bool
+    {
+        foreach ($terms as $term) {
+            if ($isoCountry === $term || str_starts_with($isoRegion, $term.'-') || $isoRegion === $term) {
                 return true;
             }
         }
@@ -555,6 +560,10 @@ class AirportController extends Controller
         $base = $all
             ->when($country, fn ($c) => $c->where('iso_country', $country))
             ->when($q !== '', fn ($c) => $c->filter(function ($a) use ($q, $mappedTerms) {
+                if ($mappedTerms !== []) {
+                    return $this->matchesCountry(mb_strtolower($a['iso_country'] ?? ''), mb_strtolower($a['iso_region'] ?? ''), $mappedTerms);
+                }
+
                 $text = implode(' ', [
                     $a['name'] ?? '',
                     $a['municipality'] ?? '',
@@ -569,18 +578,6 @@ class AirportController extends Controller
 
                 if (str_contains(mb_strtolower($text), $q)) {
                     return true;
-                }
-
-                $isoCountry = mb_strtolower($a['iso_country'] ?? '');
-                $isoRegion  = mb_strtolower($a['iso_region'] ?? '');
-                foreach ($mappedTerms as $term) {
-                    if (
-                        $isoCountry === $term
-                        || str_contains($isoCountry, $term)
-                        || str_starts_with($isoRegion, $term . '-')
-                    ) {
-                        return true;
-                    }
                 }
 
                 return false;

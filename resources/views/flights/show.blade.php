@@ -40,7 +40,6 @@
                 </div>
             </label>
         @endforeach
-        <p class="text-xs text-slate-500">{!! __('messages.flight_show_price_note') !!}</p>
     </div>
 
     <div class="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-white shadow-xl p-6 h-fit">

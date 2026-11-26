@@ -59,13 +59,36 @@
     <div class="flex flex-wrap gap-3 justify-center mt-6 print:hidden">
         <button onclick="window.print()" class="bg-white/80 hover:bg-white text-[#7FA8D6] font-bold px-6 py-2.5 rounded-full shadow-sm transition">{{ __('messages.booking_print_btn') }}</button>
         <a href="{{ route('booking.index') }}" class="bg-[#7FA8D6] hover:bg-[#6c96c6] text-white font-bold px-6 py-2.5 rounded-full shadow-md transition">{{ __('messages.booking_my_bookings_btn') }}</a>
+    </div>
+
+    @php
+        $minutesLeft = (int) now()->diffInMinutes($flight->departure_at, false);
+        $timeLeft = $minutesLeft >= 1440
+            ? __('messages.booking_refund_days_hours', ['days' => intdiv($minutesLeft, 1440), 'hours' => intdiv($minutesLeft % 1440, 60)])
+            : __('messages.booking_refund_hours_minutes', ['hours' => intdiv(max($minutesLeft, 0), 60), 'minutes' => max($minutesLeft, 0) % 60]);
+        $refundPercent = $booking->total_amount > 0 ? (int) round($refundEstimate / $booking->total_amount * 100) : 0;
+    @endphp
+    <div class="mt-6 bg-white/80 rounded-2xl border-2 border-rose-100 p-5 text-sm print:hidden">
+        <h2 class="font-bold text-slate-700 mb-1">{{ __('messages.booking_refund_heading') }}</h2>
+        <p class="text-slate-600 mb-3">
+            @if($minutesLeft > 0)
+                {!! __('messages.booking_refund_time_left', ['time' => '<b>'.e($timeLeft).'</b>']) !!}
+            @else
+                {{ __('messages.booking_refund_departed') }}
+            @endif
+            {{ __('messages.booking_refund_to_wallet') }}
+        </p>
         @if($refundEstimate > 0)
             <form method="POST" action="{{ route('booking.cancel', $booking->booking_code) }}" onsubmit="return confirm(@json(__('messages.booking_cancel_refund_confirm', ['amount' => \App\Support\Format::rupiah($refundEstimate)])))">@csrf
-                <button class="bg-white/80 hover:bg-white text-rose-500 font-bold px-6 py-2.5 rounded-full shadow-sm transition">{{ __('messages.booking_cancel_refund_btn', ['amount' => \App\Support\Format::rupiah($refundEstimate)]) }}</button>
+                <button class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-2.5 rounded-full shadow-md transition">
+                    {{ __('messages.booking_cancel_refund_btn', ['amount' => \App\Support\Format::rupiah($refundEstimate)]) }} ({{ $refundPercent }}%)
+                </button>
             </form>
+        @else
+            <p class="bg-rose-50 text-rose-600 font-semibold rounded-xl px-4 py-3">{{ __('messages.booking_refund_too_late') }}</p>
         @endif
+        <p class="text-xs text-slate-500 mt-3">{!! __('messages.booking_refund_policy') !!} {{ __('messages.booking_refund_airline_note') }}</p>
     </div>
-    <p class="text-xs text-slate-500 text-center mt-3">{!! __('messages.booking_refund_policy') !!}</p>
 </div>
 @endsection
 

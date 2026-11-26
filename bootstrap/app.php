@@ -1,5 +1,3 @@
-bootstrap/app.php (GANTI PENUH)
-php
 <?php
 
 use App\Http\Middleware\EnsureAdmin;
